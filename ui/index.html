@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Порядок</title>
+  <style> .header-brand { flex:0 0 auto; font-size:13px; font-weight:700; letter-spacing:.5px; color:#fff; } </style>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Д3.5: скрипты ui/*.js грузятся ЧИСТЫМИ путями (без ?b=Date.now()).
+       InPrivate-профиль WebView2 не имеет персистентного кэша, cache-bust не нужен
+       нигде; query на file://-ресурсе - тот же класс проблемы, что ?reload= на top-level
+       (файл с хвостом не находится -> все 11 скриптов молча не грузятся -> кнопки мертвы).
+       Вместо ?b= грузим чистые src в прежнем порядке. Ранние window.__uiBoot.errors +
+       capture-phase ошибка-слушатель + window.onerror перехватывают неудачные загрузки
+       скриптов, probe в main.py читает их и пишет JS_ALIVE/JS_DEAD (+ причины). -->
+  <script>
+    window.__uiDebug = true;
+    window.__uiBoot = { t0: Date.now(), errors: [], allScriptsRequested: false };
+    if (window.__uiDebug) console.log('[ui] v1 index.html booted ' + (location.search || ''));
+    (function () {
+      function pushError(msg, src) {
+        try {
+          window.__uiBoot.errors.push({ msg: String(msg || '').slice(0, 300), src: String(src || '').slice(0, 500) });
+        } catch (_) {}
+      }
+      // capture-phase: ошибки загрузки ресурсов (<script src ...> не найден) всплывают сюда
+      window.addEventListener('error', function (e) {
+        var t = e && e.target;
+        var src = (t && (t.src || (t.getAttribute && t.getAttribute('src')))) || (e && e.filename);
+        pushError((e && e.message) || 'resource load error', src);
+      }, true);
+      window.onerror = function (msg, url, line, col, err) {
+        pushError(String(msg || 'runtime error'), String(url || ''));
+        return false;
+      };
+      var files = ["core_ui.js", "dicts_classes_rooms.js", "dicts_subjects_teachers.js", "dicts_links.js",
+                   "loads_section.js", "school_ui.js", "pair_mode_checks.js", "schedule_grid.js",
+                   "teacher_week.js", "print_section.js", "operational_section.js", "grid_ui.js", "debug.js"];
+      files.forEach(function (f) {
+        var s = document.createElement("script");
+        s.src = f; // чистый путь, БЕЗ ?b= (порядок сохранён, async=false -> порядок исполнения сохранён)
+        s.async = false;
+        s.onerror = function () { pushError('script load error', String(s.src || f)); };
+        document.head.appendChild(s);
+      });
+      window.__uiBoot.allScriptsRequested = true;
+    })();
+  </script>
+</head>
+<body>
+  <div class="container" id="appContainer">
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header" id="sidebarHeader">
+        <div class="file-menu-wrap" id="fileMenuWrap">
+          <button type="button" class="file-menu-btn" id="fileMenuBtn">Файл ▾</button>
+          <div class="file-menu-dropdown c-none" id="fileMenuDropdown"></div>
+        </div>
+        <span class="header-brand" id="headerBrand">Order</span>
+        <span class="header-school-title sidebar-school-name" id="schoolHeaderTitle">Школа не выбрана</span>
+      </div>
+      <ul>
+        <li data-section="dicts" class="active">Справочники</li>
+        <li data-section="loads">Нагрузка</li>
+        <li data-section="operational">Оперативка</li>
+        <li data-section="schedule" class="sidebar-item has-subtree">
+          <div class="sidebar-main-row" data-section="schedule"><span>Расписание</span><span class="sidebar-main-act" id="gridMainAddBtn" title="Создать сетку">＋</span></div>
+          <div class="sidebar-subtree-wrap"><div class="sidebar-subtree" id="gridTree"></div></div>
+        </li>
+        <li data-section="print">Печать</li>
+        
+      </ul>
+    </aside>
+    <main class="content" id="content"></main>
+  </div>
+
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
+
+  <!-- Статические <script src> убраны: загрузка идёт через инлайн-лоадер в <head> чистыми путями (без ?b=), порядок сохранён. -->
+  <!-- DIAG: baseline marker (parser-inserted static body script runs during parse, BEFORE the
+       dynamic async=false scripts in <head> execute). Captures readyState at parse time. -->
+  <script>
+    window.__loadMarks = window.__loadMarks || [];
+    window.__loadMarks.push('inline-body-baseline');
+    console.log('[DIAG-BASELINE] static body script executed during parse; readyState=' + document.readyState + '; uiBoot=' + (typeof window.__uiBoot));
+  </script>
+</body>
+</html>
