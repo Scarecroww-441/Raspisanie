@@ -377,46 +377,143 @@ function ruleRowText(rule) {
     return { who: rule.label || ('запись ' + (rule.room_id || rule.teacher_id || rule.class_id || '')), when: slotsTxt };
   }
 
+/* О-Ф2: ключ объекта правила для группировки (вид уже разделён списком kind) */
+  function opRuleObjectKey(rule) {
+    if (rule.kind === "school_unavailability") return "school";
+    return String(rule.room_id != null ? rule.room_id : (rule.teacher_id != null ? rule.teacher_id : (rule.class_id != null ? rule.class_id : (rule.load_id != null ? rule.load_id : "?"))));
+  }
+  /* О-Ф2 (п.3): уровень сетки — «все сетки» (null/0) не смешивается с конкретной сеткой в одной группе */
+  function opRuleGridLevel(rule) {
+    var g = rule.grid_id;
+    if (g == null || g === 0 || g === "0" || g === "") return "all";
+    try { return "g" + String(Number(g)); } catch (e) { return "all"; }
+  }
+  /* О-Ф2 (п.1): сжать слоты в диапазоны — [1,2,3,7] -> "слоты 1-3, 7"; [] -> "весь день" */
+  function opCompactSlotsText(slots) {
+    var arr = (slots || []).slice().map(Number).filter(function (n) { return isFinite(n) && n > 0; });
+    if (!arr.length) return "весь день";
+    var uniq = []; arr.forEach(function (n) { if (uniq.indexOf(n) < 0) uniq.push(n); });
+    uniq.sort(function (a, b) { return a - b; });
+    var ranges = [], start = uniq[0], prev = uniq[0];
+    for (var i = 1; i < uniq.length; i++) {
+      if (uniq[i] === prev + 1) { prev = uniq[i]; }
+      else { ranges.push([start, prev]); start = prev = uniq[i]; }
+    }
+    ranges.push([start, prev]);
+    var parts = ranges.map(function (r) { return r[0] === r[1] ? String(r[0]) : String(r[0]) + "-" + String(r[1]); });
+    return "слоты " + parts.join(", ");
+  }
+  /* О-Ф2 (п.1): все непустые слоты принадлежат только 1-й смене -> краткая подпись «(1-я смена)» */
+  function opAllSlotsShift1(slots) {
+    var arr = (slots || []).slice().map(Number).filter(function (n) { return isFinite(n) && n > 0; });
+    if (!arr.length) return false;
+    if (typeof opSlotOrigins !== "function") return false;
+    return arr.every(function (s) { var os = opSlotOrigins(s); return os.length === 1 && os[0].shift === 1; });
+  }
+  /* О-Ф2: компактная подпись «Когда» группы дня — «Пн: слоты 1-8 (1-я смена)» / «Пн: весь день» */
+  function opGroupWhen(day, slots) {
+    var dayL = dayLabel(day);
+    var slotsTxt = opCompactSlotsText(slots);
+    if (slotsTxt === "весь день") return dayL + ": весь день";
+    var s = dayL + ": " + slotsTxt;
+    if (opAllSlotsShift1(slots)) s += " (1-я смена)";
+    return s;
+  }
+
+  function renderOpRuleRow(body, rule) {
+    var tr = document.createElement("tr");
+    var tdKind = document.createElement("td");
+    var chip = document.createElement("span"); chip.className = "op-kind-chip"; chip.textContent = kindShort(rule.kind); tdKind.appendChild(chip);
+    var txt = ruleRowText(rule);
+    var tdWho = document.createElement("td"); tdWho.textContent = txt.who + opRuleTagText(rule);
+    var tdWhen = document.createElement("td"); tdWhen.textContent = txt.when;
+    var tdDel = document.createElement("td");
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-mini op-del-btn"; btn.textContent = "Удалить";
+    btn.setAttribute("data-kind", rule.kind); btn.setAttribute("data-id", String(rule.id));
+    btn.onclick = function () {
+      var kind = this.getAttribute("data-kind"), id = parseInt(this.getAttribute("data-id"), 10);
+      if (!confirm("Удалить оперативное правило «" + kindShort(kind) + "»?")) return;
+      var a = opApi();
+      if (a && typeof a.delete_operational_rule === "function") {
+        a.delete_operational_rule(kind, id).then(function (res) { if (res && res.ok) reloadOpList(); }).catch(function () {});
+      }
+    };
+    tdDel.appendChild(btn);
+    tr.appendChild(tdKind); tr.appendChild(tdWho); tr.appendChild(tdWhen); tr.appendChild(tdDel);
+    body.appendChild(tr);
+  }
+
+  /* О-Ф2 (п.2): агрегированная строка «день: слоты …» — «Удалить» стирает ВСЕ правила группы (батч по id, без подтверждения) */
+  function renderOpGroupRow(body, kind, day, slots, whoLabel, gridId, ids) {
+    var tr = document.createElement("tr");
+    var tdKind = document.createElement("td");
+    var chip = document.createElement("span"); chip.className = "op-kind-chip"; chip.textContent = kindShort(kind); tdKind.appendChild(chip);
+    var tdWho = document.createElement("td"); tdWho.textContent = (whoLabel || "Вся школа") + opRuleTagText({ grid_id: gridId });
+    var tdWhen = document.createElement("td"); tdWhen.textContent = opGroupWhen(day, slots);
+    var tdDel = document.createElement("td");
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-mini op-del-btn"; btn.textContent = "Удалить";
+    btn.setAttribute("data-kind", kind); btn.setAttribute("data-ids", JSON.stringify(ids || []));
+    btn.onclick = function () {
+      var k = this.getAttribute("data-kind");
+      var idsArr = JSON.parse(this.getAttribute("data-ids") || "[]");
+      var a = opApi(); if (!a) return;
+      if (typeof a.delete_operational_rules_batch === "function" && idsArr.length > 0) {
+        a.delete_operational_rules_batch(k, idsArr).then(function (res) { if (res && res.ok) reloadOpList(); }).catch(function () {});
+      } else if (idsArr.length === 1 && typeof a.delete_operational_rule === "function") {
+        a.delete_operational_rule(k, idsArr[0]).then(function (res) { if (res && res.ok) reloadOpList(); }).catch(function () {});
+      }
+    };
+    tdDel.appendChild(btn);
+    tr.appendChild(tdKind); tr.appendChild(tdWho); tr.appendChild(tdWhen); tr.appendChild(tdDel);
+    body.appendChild(tr);
+  }
   function renderOpRules(maxSlots) {
     var body = document.getElementById("opRulesBody"); if (!body) return;
     var count = document.getElementById("opCount"); if (count) count.textContent = String(gRules.length);
     body.innerHTML = "";
-    /* О-Ф1: группировка «Активные правила» по видам (порядок вкладок), внутри группы — по объекту */
+    /* О-Ф1: группировка «Активные правила» по видам (порядок вкладок); О-Ф2: внутри вида — по (объект, уровень сетки, день) */
     var kindOrder = Object.keys(KIND_UI);
-    var groups = {};
-    gRules.forEach(function (rule) { var k = rule.kind || "teacher_substitution"; (groups[k] = groups[k] || []).push(rule); });
+    var groupsByKind = {};
+    gRules.forEach(function (rule) { var k = rule.kind || "teacher_substitution"; (groupsByKind[k] = groupsByKind[k] || []).push(rule); });
+    var daySlotKinds = { school_unavailability: true, room_unavailability: true, teacher_unavailability: true, class_unavailability: true };
     kindOrder.forEach(function (kind) {
-      var list = groups[kind];
+      var list = groupsByKind[kind];
       if (!list || !list.length) return;
       var hdr = document.createElement("tr"); hdr.className = "op-group-hdr";
       var th = document.createElement("td"); th.colSpan = 4; th.textContent = kindTitle(kind);
       th.style.background = "#ecefec"; th.style.fontWeight = "700"; th.style.textAlign = "left"; th.style.padding = "6px 8px"; th.style.borderTop = "2px solid #c9d6c9"; th.style.letterSpacing = ".2px";
       hdr.appendChild(th); body.appendChild(hdr);
-      list.slice().sort(function (a, b) {
-        var wa = String(ruleRowText(a).who || "").toLowerCase();
-        var wb = String(ruleRowText(b).who || "").toLowerCase();
+      if (!daySlotKinds[kind]) {
+        list.slice().sort(function (a, b) {
+          var wa = String(ruleRowText(a).who || "").toLowerCase();
+          var wb = String(ruleRowText(b).who || "").toLowerCase();
+          return wa < wb ? -1 : wa > wb ? 1 : 0;
+        }).forEach(function (rule) { renderOpRuleRow(body, rule); });
+        return;
+      }
+      /* О-Ф2: одна строка на (объект, уровень сетки, день); слоты объединяются и сжимаются диапазоном */
+      var dayGroups = {};
+      list.forEach(function (rule) {
+        var day = rule.day;
+        if (day == null) { renderOpRuleRow(body, rule); return; }
+        var key = opRuleObjectKey(rule) + "|" + opRuleGridLevel(rule) + "|" + String(day);
+        if (!dayGroups[key]) dayGroups[key] = { kind: kind, day: day, gridId: rule.grid_id, whoLabel: null, ids: [], slots: [], wholeDay: false };
+        var g = dayGroups[key];
+        g.whoLabel = g.whoLabel || rule.label || (kind === "school_unavailability" ? "Вся школа" : ("запись " + (rule.room_id || rule.teacher_id || rule.class_id || "")));
+        if (rule.slots && rule.slots.length) rule.slots.forEach(function (s) { if (g.slots.indexOf(s) < 0) g.slots.push(s); });
+        else g.wholeDay = true;
+        if (g.ids.indexOf(rule.id) < 0) g.ids.push(rule.id);
+      });
+      Object.keys(dayGroups).sort(function (ka, kb) {
+        var ga = dayGroups[ka], gb = dayGroups[kb];
+        var da = Number(ga.day) || 0, db = Number(gb.day) || 0;
+        if (da !== db) return da - db;
+        var wa = String(ga.whoLabel || "").toLowerCase(), wb = String(gb.whoLabel || "").toLowerCase();
         return wa < wb ? -1 : wa > wb ? 1 : 0;
-      }).forEach(function (rule) {
-        var tr = document.createElement("tr");
-        var tdKind = document.createElement("td");
-        var chip = document.createElement("span"); chip.className = "op-kind-chip"; chip.textContent = kindShort(rule.kind); tdKind.appendChild(chip);
-        var txt = ruleRowText(rule);
-        var tdWho = document.createElement("td"); tdWho.textContent = txt.who + opRuleTagText(rule);
-        var tdWhen = document.createElement("td"); tdWhen.textContent = txt.when;
-        var tdDel = document.createElement("td");
-        var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-mini op-del-btn"; btn.textContent = "Удалить";
-        btn.setAttribute("data-kind", rule.kind); btn.setAttribute("data-id", String(rule.id));
-        btn.onclick = function () {
-          var kind = this.getAttribute("data-kind"), id = parseInt(this.getAttribute("data-id"), 10);
-          if (!confirm("Удалить оперативное правило «" + kindShort(kind) + "»?")) return;
-          var a = opApi();
-          if (a && typeof a.delete_operational_rule === "function") {
-            a.delete_operational_rule(kind, id).then(function (res) { if (res && res.ok) reloadOpList(); }).catch(function () {});
-          }
-        };
-        tdDel.appendChild(btn);
-        tr.appendChild(tdKind); tr.appendChild(tdWho); tr.appendChild(tdWhen); tr.appendChild(tdDel);
-        body.appendChild(tr);
+      }).forEach(function (key) {
+        var g = dayGroups[key];
+        var slots = g.wholeDay ? [] : g.slots;
+        renderOpGroupRow(body, g.kind, g.day, slots, g.whoLabel, g.gridId, g.ids);
       });
     });
   }

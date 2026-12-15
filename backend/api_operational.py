@@ -474,6 +474,36 @@ class OperationalMixin:
             if should_close:
                 conn.close()
 
+    def delete_operational_rules_batch(self, kind, ids) -> Dict[str, Any]:
+        """О-Ф2: удалить несколько правил ОДНОГО вида по списку id (агрегированная строка «Активные правила»).
+        Один явный метод на бэкенде — без цикла из JS."""
+        if not self.current_school_path:
+            return {"ok": False, "error": "Файл школы не открыт"}
+        kind = str(kind or "").strip()
+        if kind not in KIND_TABLE:
+            return {"ok": False, "error": f"Неизвестный вид оперативного правила: {kind!r}"}
+        try:
+            id_list = [int(i) for i in (ids or [])]
+        except (TypeError, ValueError):
+            return {"ok": False, "error": "ids должен быть списком целых чисел"}
+        id_list = [i for i in id_list if i > 0]
+        if not id_list:
+            return {"ok": True, "deleted": 0}
+        conn, should_close = self._operational_conn()
+        try:
+            self._ensure_operational_schema(conn)
+            cur = conn.cursor()
+            placeholders = ",".join("?" for _ in id_list)
+            cur.execute(f"DELETE FROM {KIND_TABLE[kind]} WHERE id IN ({placeholders})", id_list)
+            conn.commit()
+            deleted = cur.rowcount if cur.rowcount is not None else 0
+            return {"ok": True, "deleted": deleted}
+        except sqlite3.Error as exc:
+            return {"ok": False, "error": f"Ошибка БД: {exc}"}
+        finally:
+            if should_close:
+                conn.close()
+
     def list_operational_rules(self, kind=None, grid_id=None) -> Dict[str, Any]:
         """Список правил: kind=None — все виды, иначе один вид.
         grid_id: None — все правила; int — правила «все сетки» + правила этой сетки. {ok, rules:[...]}."""
