@@ -3163,18 +3163,14 @@ function renderMatrixGrid(visibleClasses, allLoads, allLessons, cfg) {
     const shiftRepCls = orderedVisible[0] || null; // в виде «1-я/2-я смена» все видимые классы одной смены → физ. слот строки одинаков
     for (let row = 1; row <= dayMaxRow; row++) {
       const rowStripeClass = row % 2 === 0 ? ' is-row-zebra' : '';
-      // Ф4: фильтр вида смены СТРОГО по ФИЗИЧЕСКИМ слотам (стык shift2_start), без догадок про номера
-      // уроков/строк и без gating по max_lessons_2/has_shift2 (школа может не вести max2 — стык задан, и хватит):
-      //   «1-я смена» — физический слот строки < shift2_start (стык 7: шкала 1-6);
-      //   «2-я смена» — физические слоты >= shift2_start (стык 7: 7|1, 8|2);
-      //   «Обе» — без фильтра. Отображение/поиск уроков (physSlotForRow по классу) не трогаем.
+      // С-Ф4: «1-я смена» показывает ВСЕ физические слоты 1-й смены 1..max_lessons_1 (classLessonMax),
+      // ВКЛЮЧАЯ стыковые 7-8 при длинном дне. НЕ режем по shift2_start — стык это граница нумерации
+      // 2-й смены, а не потолок 1-й. Потолок строк уже задан dayMaxRow (=max по классам lessonMax).
+      // «2-я смена» — только слоты >= стыка (слот-функция physSlotForRow, НЕ трогаем); если стык не задан,
+      // тело сетки молча не гасим — показываем строки как есть (бог битвы: не блокировать завуча).
+      // «Обе» — без фильтра. Отображение/поиск уроков (physSlotForRow по классу) не трогаем.
       const physSlot = shiftRepCls ? physSlotForRow(shiftRepCls, cfg, row) : row;
-      if (__schedShiftView === '1') {
-        if (cfg.shift2Start != null && physSlot >= cfg.shift2Start) continue;
-      }
       if (__schedShiftView === '2') {
-        // Ф4: «2-я смена» — только слоты >= стыка, ЕСЛИ стык известен; если стык не задан (школа не ведёт
-        // shift2_start), тело сетки молча не гасим — показываем строки как есть (бог битвы: не блокировать завуча).
         if (cfg.shift2Start != null && physSlot < cfg.shift2Start) continue;
       }
       if (window.__uiDebug) console.log('[ui] Ф4 row=%d physSlot=%d shiftView=%s keep', row, physSlot, __schedShiftView);
