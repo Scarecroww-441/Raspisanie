@@ -5179,8 +5179,6 @@ function schedAutogenShowResults (finalSt, message, appliedCount) {
     if (/не сложились двойки/i.test(l)) { inCauses = false; continue; }
     if (inCauses && /^\s*•\s/.test(l)) reasonLines.push(l.replace(/^\s*•\s*/, ''));
   }
-  var shownReasons = reasonLines.slice(0, 3);
-  var moreReasons = Math.max(0, reasonLines.length - shownReasons.length);
 
   var body = document.getElementById('schedAutogenBody'), foot = document.getElementById('schedAutogenFoot');
   if (!body || !foot) return;
@@ -5194,8 +5192,6 @@ function schedAutogenShowResults (finalSt, message, appliedCount) {
       'Размещено <strong>' + placed + '</strong> из <strong>' + m + '</strong>, в корзине <strong>' + remaining + '</strong>' +
       (appliedCount >= 0 ? ' <span class="sched-autogen-sub">(' + appliedCount + ' новых часов легло в БД)</span>' : '') +
     '</div>' +
-    '<div class="sched-autogen-meta">Режим: <strong>' + (modeNames[mode] || mode) + '</strong> · Кабинеты: <strong>' + (rooms ? 'расставлять' : 'не расставлять (по закреплениям педагогов)') + '</strong>' +
-      (noRoom > 0 ? ' · уроков без кабинета: <strong>' + noRoom + '</strong>' : '') + '</div>' +
   '</div>';
 
   // «Я разместил» — зелёная вертикальная полоса слева на всю секцию + зелёная точка у каждой строки.
@@ -5242,15 +5238,6 @@ function schedAutogenShowResults (finalSt, message, appliedCount) {
         html += '</ul>';
       }
     }
-    // сворачиваемый полный разбор «под корзиной» (иначе на 56 часах окно снова станет простынёй)
-    html += '<div class="sched-autogen-fullbreakdown" id="schedAutogenFullBreakdown" style="display:none">';
-    if (reasonLines.length) {
-      html += '<ul class="sched-autogen-reason-list">';
-      for (var r3 = 0; r3 < reasonLines.length; r3++) html += '<li><span class="sched-autogen-dot"></span>' + esc(reasonLines[r3]) + '</li>';
-      html += '</ul>';
-    }
-    html += '<pre class="sched-autogen-report">' + esc(message || 'Нет отчёта.') + '</pre>';
-    html += '</div>';
     html += '</div>';
   }
 
@@ -5262,29 +5249,19 @@ function schedAutogenShowResults (finalSt, message, appliedCount) {
     '</div>';
   }
 
+  html += '<div class="sched-autogen-meta">Режим: <strong>' + (modeNames[mode] || mode) + '</strong> · Кабинеты: <strong>' + (rooms ? 'расставлять' : 'не расставлять (по закреплениям педагогов)') + '</strong></div>';
+
   html += '</div>';
   body.innerHTML = html;
-foot.innerHTML = '<button type="button" class="btn" id="schedAutogenOkBtn">Ок</button><button type="button" class="btn btn-primary" id="schedAutogenDetailBtn">Подробнее</button>';
+foot.innerHTML = '<button type="button" class="btn" id="schedAutogenOkBtn">Ок</button>';
 
   var okBtn = document.getElementById('schedAutogenOkBtn');
   if (okBtn) okBtn.onclick = function () { schedAutogenPane('settings'); };
-  var detailBtn = document.getElementById('schedAutogenDetailBtn');
-  if (detailBtn) detailBtn.onclick = function () {
-    var w = document.getElementById('schedAutogenFullBreakdown');
-    if (!w) return;
-    var open = w.style.display === 'none';
-    w.style.display = open ? '' : 'none';
-    detailBtn.textContent = open ? 'Свернуть' : 'Подробнее';
-    var mb = document.getElementById('schedAutogenMoreRowsBtn');
-    if (mb && open) mb.style.display = 'none';
-  };
   var moreRowsBtn = document.getElementById('schedAutogenMoreRowsBtn');
   if (moreRowsBtn) moreRowsBtn.onclick = function () {
     var w = document.getElementById('schedAutogenMoreRows');
     if (w) w.style.display = '';
     moreRowsBtn.style.display = 'none';
-    var d = document.getElementById('schedAutogenDetailBtn');
-    if (d) d.textContent = 'Свернуть';
   };
 
   window.__schedSolveLastResult = { finalSt: st, message: message || '', appliedCount: appliedCount };

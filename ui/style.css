@@ -1281,7 +1281,7 @@ body {
 .sched-autogen-problems ul.sched-autogen-problem-list { margin: 0; padding-left: 18px; font-size: 12px; color: #475569; line-height: 1.6; max-height: 200px; overflow-y: auto; }
 .sched-autogen-problems li { margin: 2px 0; }
 .sched-autogen-empty { font-size: 12.5px; color: #64748b; font-style: italic; }
-.sched-autogen-report { margin: 0; font-size: 11.5px; line-height: 1.55; color: #334155; background: #f8fafc; border: 1px solid #e3e9ee; border-radius: 8px; padding: 8px 10px; max-height: 180px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sched-autogen-report { margin: 0; font-size: 11.5px; line-height: 1.55; color: #334155; background: #f8fafc; border: 1px solid #e3e9ee; border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* У10v2: цветовые секции «сделал/не сделал/встало с оговорками» — вертикальная полоса слева на всю секцию + точка-маркер того же цвета у каждой строки (буллет как в Word). Секции читаются по цвету без текста. */
 .sched-autogen-section { position: relative; background: #ffffff; }
@@ -1295,8 +1295,7 @@ body {
 .sched-autogen-made-row, .sched-autogen-unmade-row, .sched-autogen-warn-row { display: flex; align-items: center; font-size: 13px; color: #334155; line-height: 1.5; padding: 3px 0; }
 .sched-autogen-reason-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
 .sched-autogen-reason-list li { display: flex; align-items: flex-start; font-size: 12.5px; color: #475569; line-height: 1.5; }
-.sched-autogen-fullbreakdown { margin-top: 10px; }
-.sched-autogen-fullbreakdown .sched-autogen-report { max-height: 320px; }
+/* А-Ф4: полный разбор «под корзиной» удалён — причины рендерятся одним компактным списком, вложенный скролл убран. */
 .sched-autogen-more { font-size: 12px; margin: 6px 0 2px; cursor: pointer; }
 
 /* У11: «Я не разместил» — строки красные (заголовок нагрузки), совет ниже мелко; клик ведёт к классу. */
