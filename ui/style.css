@@ -12,18 +12,6 @@ body {
   background: #f3f4f6;
 }
 
-.header {
-  height: 52px;
-  background: #2e7d32;
-  color: #ffffff;
-  padding: 0 16px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-}
-
 .header-school-title {
   font-size: 0.98rem;
   font-weight: 500;
@@ -35,7 +23,7 @@ body {
 
 .container {
   display: flex;
-  height: calc(100vh - 52px);
+  height: 100vh; /* С-Ф5: резерв 52px под удалённую шапку убран — контейнер тянется до нижнего края окна */
 }
 
 .sidebar {
@@ -2930,8 +2918,7 @@ tr.plan-row-new td {
 .op-rule-grid-tag{font-size:10.5px;color:#6b7280;}
 .op-kind-chip:empty{display:none;}
 
-/* Н4-5: шапка приложения переехала в сайдбар, зелёной полосы на всю ширину нет */
-.header, #appHeader { display: none !important; }
+/* Н4-5: шапка приложения переехала в сайдбар (зелёной полосы на всю ширину нет); С-Ф5: правило скрытия удалённой шапки и резерв 52px в .container убраны — контент тянется до нижнего края. */
 .sidebar-header { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:7px 12px; background:#2e7d32; color:#fff; border-bottom:1px solid #1b5e20; min-height:42px; }
 .sidebar-school-name { flex:1 1 auto; font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
 .file-menu-wrap { position:relative; flex:0 0 auto; }
