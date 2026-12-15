@@ -1,0 +1,32 @@
+{
+  "recent": [
+    {
+      "path": "C:\\Users\\Пользователь\\Documents\\stress.school",
+      "name": "stress",
+      "last_opened": "2026-12-13 17:00"
+    },
+    {
+      "path": "C:\\Users\\Пользователь\\Documents\\Тест.school",
+      "name": "Тест",
+      "last_opened": "2026-12-13 15:42"
+    },
+    {
+      "path": "C:\\games\\raspisanie\\smoke_temp.school",
+      "name": "smoke_temp",
+      "last_opened": "2026-12-13 10:51"
+    },
+    {
+      "path": "C:\\Users\\Пользователь\\Documents\\Титаник.school",
+      "name": "Титаник",
+      "last_opened": "2026-12-12 23:14"
+    },
+    {
+      "path": "C:\\Users\\Пользователь\\Documents\\конфликт.school",
+      "name": "конфликт",
+      "last_opened": "2026-12-12 21:38"
+    }
+  ],
+  "cp_sat_max_time": 900,
+  "solve_mode": "balance",
+  "solve_with_rooms": true
+}

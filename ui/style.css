@@ -1,0 +1,3071 @@
+/* ==================== BASE & LAYOUT ==================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  color: #1f2937;
+  background: #f3f4f6;
+}
+
+.header {
+  height: 52px;
+  background: #2e7d32;
+  color: #ffffff;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.header-school-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.container {
+  display: flex;
+  height: calc(100vh - 52px);
+}
+
+.sidebar {
+  width: 210px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  overflow-y: auto;
+  padding: 8px 0;
+  flex-shrink: 0;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #374151;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar li:hover {
+  background: #f3f4f6;
+}
+
+.sidebar li.active {
+  background: #e8f5e9;
+  color: #1b5e20;
+  font-weight: 600;
+  border-left-color: #2e7d32;
+}
+
+/* Ш1v2: древо сеток под пунктом «Расписание» */
+.sidebar-item.has-subtree {
+  display: block;
+  cursor: default;
+}
+.sidebar-main-row {
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #374151;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+}
+.sidebar-main-row:hover { background: #f3f4f6; }
+.sidebar-item.has-subtree.active > .sidebar-main-row {
+  background: #e8f5e9;
+  color: #1b5e20;
+  font-weight: 600;
+  border-left-color: #2e7d32;
+}
+.sidebar-subtree-wrap { display: none; }
+.sidebar-item.has-subtree.is-open > .sidebar-subtree-wrap { display: block; }
+.sidebar-subtree {
+  padding: 2px 2px 2px 8px;
+  margin: 0 4px 2px 10px;
+  border-left: 2px solid transparent;
+}
+.grid-tree-row,
+.grid-tree-add {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 12px;
+  margin: 0 2px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #374151;
+  border: none;
+  background: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 0;
+}
+.grid-tree-row:hover,
+.grid-tree-add:hover { background: #f3f4f6; }
+.grid-tree-row.is-active {
+  background: #f2f8f4;
+  color: #1b5e20;
+  font-weight: 600;
+  border-left: 3px solid #2e7d32;
+  margin-left: 1px;
+  padding-left: 9px;
+}
+.grid-tree-row .grid-row-name { flex: 1 1 auto; min-width: 0; }
+.grid-tree-row .grid-row-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.12s;
+  flex: 0 0 auto;
+}
+.grid-tree-row:hover .grid-row-acts,
+.grid-tree-row.is-active .grid-row-acts { opacity: 1; }
+.grid-tree-row .grid-row-act {
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 0.74rem;
+  line-height: 1;
+  padding: 1px 3px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 0;
+}
+.grid-tree-row .grid-row-act:hover { color: #111827; background: #e5e7eb; }
+.grid-tree-row .grid-row-act.del:hover { color: #b91c1c; background: #fee2e2; }
+.grid-tree-add { justify-content: flex-start; color: #4b5563; }
+.grid-tree-add:hover { color: #111827; }
+.grid-tree-muted {
+  font-size: 0.8rem;
+  color: #6b7280;
+  padding: 3px 8px 4px 12px;
+  font-style: italic;
+}
+.sidebar-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #374151;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+}
+.sidebar-main-row:hover { background: #f3f4f6; }
+.sidebar-item.has-subtree.active > .sidebar-main-row {
+  background: #e8f5e9;
+  color: #1b5e20;
+  font-weight: 600;
+  border-left-color: #2e7d32;
+}
+.sidebar-main-act {
+  flex: 0 0 auto;
+  font-size: 0.9rem;
+  color: #6b7280;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+.sidebar-main-act:hover { color: #111827; background: #e5e7eb; }
+
+/* Ш1v2: чип «Сетка: <имя>» в шапке раздела и тулбар сеток (три маленькие иконки) */
+.grid-name {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e8f5e9;
+  background: #2e7d32;
+  border: 1px solid #1b5e20;
+  border-radius: 999px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.grid-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.grid-h-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  font-size: 0.8rem;
+  line-height: 1;
+  border: 1px solid #1b5e20;
+  border-radius: 5px;
+  background: #2e7d32;
+  color: #e8f5e9;
+  cursor: pointer;
+}
+.grid-h-btn:hover { background: #357a3d; color: #ffffff; }
+.grid-h-btn.grid-h-clear:hover { background: #b91c1c; border-color: #7f1d1d; }
+.grid-h-btn.grid-h-excel { background: #2e7d32; color: #ffffff; border-color: #1b5e20; }
+.grid-h-btn.grid-h-excel:hover { background: #357a3d; color: #ffffff; }
+.page-header { flex-wrap: wrap; }
+.page-header > div:first-child { align-items: center; }
+.page-header h2 { display: inline-flex; align-items: center; flex-wrap: nowrap; max-width: 100%; }
+.grid-toolbar { display: none; }
+.grid-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  margin-left: 6px;
+}
+.grid-toolbar .grid-tb {
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  line-height: 1.1;
+}
+.grid-active-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1f2937;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.content {
+  flex: 1;
+  padding: 20px 24px;
+  background: #f9fafb;
+  overflow-y: auto;
+}
+
+/* ==================== PAGE HEADER, TABS & BUTTONS ==================== */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #111827;
+}
+
+.page-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* У6: тулбар сетки — одна строка без обрезки (общий .toolbar остаётся wrap для
+   справочников/нагрузки; сетка — компактная однострочная с прокруткой при нехватке места) */
+#schedToolbar {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow-x: auto;
+  align-items: center;
+  padding: 2px 2px 2px 0;
+  scrollbar-width: thin;
+}
+
+/* У6: смысловые группы тулбара сетки — компактный разделитель */
+.ov-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.ov-sep {
+  display: inline-block;
+  width: 1px;
+  height: 20px;
+  margin: 0 4px 0 8px;
+  background: #c6ccd6;
+  flex: 0 0 auto;
+}
+
+/* У13: «Масштаб» вернулся на постоянное видное место тулбара сетки (компактно, в духе У6),
+   кнопки «Ещё ▾» больше нет. */
+.ov-scale-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.ov-scale-label {
+  font-size: 12.5px;
+  color: #64748b;
+  white-space: nowrap;
+}
+/* У13: глаз «Конфликты» в зажатом (скрытом) состоянии — приглушён, чтобы было видно, что индикатор убран */
+.btn.is-dim {
+  opacity: 0.55;
+}
+/* У6: кнопка решателя — компактная подпись в связке с А10 (А10 уже сделан) */
+.btn.ov-solve {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+/* У6: мелкие вкладки тулбара — единый компактный вид */
+.subtab-btn {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.subtab-btn:hover {
+  background: #f3f4f6;
+}
+
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.subtab-btn {
+  padding: 6px 13px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.subtab-btn:hover {
+  background: #f3f4f6;
+}
+
+.subtab-btn.active {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn {
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.btn-primary {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #256628;
+  border-color: #256628;
+}
+
+.btn-mini {
+  padding: 2px 7px;
+  font-size: 0.78rem;
+  border-radius: 5px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  cursor: pointer;
+}
+
+.btn-mini:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+/* ==================== FILE MENU & WELCOME SCREEN ==================== */
+
+.file-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.file-menu-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.file-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.file-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 240px;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  padding: 6px;
+  z-index: 2000;
+}
+
+.file-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 0.88rem;
+  color: #111827;
+  cursor: pointer;
+}
+
+.file-menu-item:hover {
+  background: #f3f4f6;
+}
+
+.file-menu-item.is-missing {
+  color: #9ca3af;
+}
+
+.file-menu-sep {
+  font-size: 0.75rem;
+  color: #6b7280;
+  padding: 5px 10px 2px;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 4px;
+}
+
+.welcome-screen {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 28px 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.welcome-title {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  color: #111827;
+}
+
+.welcome-subtitle {
+  margin: 0 0 20px;
+  color: #4b5563;
+  font-size: 0.92rem;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.welcome-recent-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 8px;
+}
+
+.welcome-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.welcome-recent-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.welcome-recent-item:hover {
+  background: #f3f4f6;
+}
+
+.welcome-recent-item.is-missing {
+  color: #9ca3af;
+}
+
+/* ==================== CLASSES, ROOMS, TEACHERS & SUBJECTS ==================== */
+
+.empty-box {
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 20px;
+  color: #4b5563;
+}
+
+.grade-group {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.grade-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 140px;
+}
+
+.grade-title {
+  min-width: 92px;
+  padding-top: 4px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.grade-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.class-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 10px;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.class-meta {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.chip-edit,
+.chip-del {
+  border: none;
+  background: transparent;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.chip-edit {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.chip-edit:hover {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.chip-del {
+  color: #9ca3af;
+  font-size: 1rem;
+}
+
+.chip-del:hover {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.room-card,
+.teacher-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.room-top,
+.teacher-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.room-title,
+.teacher-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #111827;
+}
+/* Н4-9: оперативка — добавление СВЕРХУ, селектор, список СНИЗУ; ширина по содержимому; прокрутка только при нехватке */
+.op-wrap { display: flex; flex-direction: column; gap: 10px; align-items: stretch; overflow: visible; }
+.op-add-card { width: min(760px, 100%); max-width: 100%; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid #e2e2e2; border-radius: 8px; background: #fdfdfd; box-sizing: border-box; overflow: visible; }
+.op-add-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.op-add-hint { font-size: 12px; color: #606060; }
+.op-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.op-forms { display: flex; flex-direction: column; gap: 8px; overflow: visible; }
+.op-form { overflow: visible; }
+.op-form .op-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.op-form .op-row label { min-width: 92px; font-size: 13px; }
+.op-form select { min-width: 180px; flex: 1 1 200px; }
+.op-form .op-grid-host { overflow: visible; max-height: none; }
+.op-day-rows { overflow: visible; max-height: none; }
+.op-picker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: min(760px, 100%); }
+.op-picker-lbl { font-size: 13px; color: #333; white-space: nowrap; }
+.op-grid-list, .op-grid-select { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.op-grid-list .op-grid-pill { padding: 3px 9px; font-size: 12px; border-radius: 999px; border: 1px solid #c9d6c9; background: #f2f6f2; cursor: pointer; white-space: nowrap; }
+.op-grid-list .op-grid-pill.is-active, .op-grid-select.is-active { border-color: #3d7a4f; background: #edf5ee; font-weight: 600; }
+.op-grid-select { max-width: 260px; }
+.op-picker-note { width: min(760px, 100%); font-size: 12px; color: #5a6a5a; }
+.op-rules { overflow: visible; width: min(760px, 100%); }
+/* Н4-9фикс: зелёное окошко «Правила» — сверху над добавлением, под заголовком */
+.op-wrap { display: flex; flex-direction: column; gap: 10px; align-items: stretch; overflow: visible; }
+.op-picker { order: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: min(760px, 100%); padding: 8px 10px; border: 1px solid #b9d9bf; border-radius: 8px; background: #eef7ef; box-sizing: border-box; }
+.op-picker-note { order: 1; }
+.op-add-card { order: 2; }
+.op-day-grid { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.op-day-grid .op-grid { border-collapse: collapse; font-size: 12px; }
+.op-day-grid .op-grid th, .op-day-grid .op-grid td { border: 1px solid #d8d8d8; padding: 4px 6px; text-align: center; }
+.op-day-grid .op-grid thead th { background: #f3f6f3; font-weight: 600; cursor: pointer; }
+.op-day-grid .op-grid tbody td { cursor: pointer; }
+.op-day-grid .op-grid tbody td.ok { background: #f0fff0; color: #2e7d32; }
+.op-day-grid .op-grid tbody td.off { background: #fff0f0; color: #c62828; }
+.op-day-grid .op-grid tbody td.ok::after { content: '✓'; font-weight: 600; }
+.op-day-grid .op-grid tbody td.off::after { content: '✗'; font-weight: 600; }
+.op-day-grid .op-grid tbody td.ok:hover::after, .op-day-grid .op-grid tbody td.off:hover::after { opacity: 0.9; }
+.op-day-grid .op-grid .op-lesson { font-weight: 600; min-width: 40px; }
+.op-day-grid .op-grid .op-day { min-width: 40px; }
+.op-day-grid .op-grid .op-tooltip { font-size: 10px; color: #666; }
+.op-day-grid .op-grid .op-dual { font-size: 10px; color: #888; }
+.op-day-grid .op-grid-actions { display: flex; gap: 8px; margin-top: 8px; }
+.op-day-grid .btn { padding: 4px 10px; font-size: 12px; }
+.op-day-grid .btn-ok { background: #4caf50; color: white; border: none; border-radius: 4px; }
+.op-day-grid .btn-cancel { background: #e0e0e0; color: #333; border: none; border-radius: 4px; }
+.op-rules { order: 3; }
+.op-empty-box { order: 4; }
+.op-status-row { order: 5; }
+.op-rules-head { display: flex; align-items: center; gap: 8px; }
+.op-table-compact { width: auto; max-width: 100%; table-layout: auto; font-size: 12.5px; }
+.op-table-compact th, .op-table-compact td { padding: 4px 8px; text-align: left; vertical-align: top; white-space: normal; }
+.op-table-compact th:last-child, .op-table-compact td:last-child { width: 1%; white-space: nowrap; }
+.op-empty-box { width: min(760px, 100%); }
+.op-status-row { width: min(760px, 100%); }
+.op-avail-note { margin: 6px 0; }
+.op-avail-host { overflow-x: auto; max-width: 100%; }
+/* Эталон формы недоступностей: две таблицы смен рядом, ✓/✗, клик по ячейке и по дню */
+.op-day-grid { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.op-day-grid .op-grid { border-collapse: collapse; font-size: 12px; width: auto; }
+.op-day-grid .op-grid th, .op-day-grid .op-grid td { border: 1px solid #d8d8d8; padding: 4px 6px; text-align: center; }
+.op-day-grid .op-grid thead th { background: #f3f6f3; font-weight: 600; cursor: pointer; }
+.op-day-grid .op-grid tbody td { cursor: pointer; }
+.op-day-grid .op-grid tbody td.ok { background: #f0fff0; color: #2e7d32; }
+.op-day-grid .op-grid tbody td.off { background: #fff0f0; color: #c62828; }
+.op-day-grid .op-grid tbody td.ok::after { content: '✓'; font-weight: 600; }
+.op-day-grid .op-grid tbody td.off::after { content: '✗'; font-weight: 600; }
+.op-day-grid .op-grid tbody td.ok:hover::after, .op-day-grid .op-grid tbody td.off:hover::after { opacity: 0.9; }
+.op-day-grid .op-grid .op-lesson { font-weight: 600; min-width: 40px; }
+.op-day-grid .op-grid .op-day { min-width: 40px; }
+.op-day-grid .op-grid-actions { display: flex; gap: 8px; margin-top: 8px; }
+.op-day-grid .btn { padding: 4px 10px; font-size: 12px; }
+.op-day-grid .btn-ok { background: #4caf50; color: white; border: none; border-radius: 4px; }
+.op-day-grid .btn-cancel { background: #e0e0e0; color: #333; border: none; border-radius: 4px; }
+.op-avail-grid { border-collapse: collapse; width: auto; min-width: 320px; }
+.op-avail-grid th, .op-avail-grid td { border: 1px solid #d8d8d8; padding: 5px 7px; text-align: center; font-size: 12px; }
+.op-avail-grid thead th { background: #f3f6f3; }
+.op-ag-corner { background: #f3f6f3; }
+.op-ag-lesson { text-align: left; white-space: nowrap; }
+.op-ag-phys { color: #8a8a8a; font-size: 10.5px; margin-left: 4px; }
+.op-ag-cell { cursor: pointer; }
+.op-ag-cell.op-ag-off { background: #fdf1f0; }
+.op-ag-x { color: #c25648; display: none; font-weight: 700; }
+.op-ag-cell.op-ag-off .op-ag-x { display: inline; }
+.op-ag-cell input.op-ag-chk { pointer-events: none; }
+
+.room-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.room-meta {
+  font-size: 0.85rem;
+  color: #4b5563;
+  line-height: 1.4;
+}
+
+.room-soft-tag {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 0.8rem;
+}
+
+.teachers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teacher-note {
+  font-size: 0.84rem;
+  color: #6b7280;
+}
+
+.teacher-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge-subj {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.badge-room {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.badge-off {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.8rem;
+}
+
+/* П4: имя педагога в личных видах сетки «Нагрузки»/«Кабинеты» — кликабельная ссылка */
+.ov-person-name-link {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ov-person-name-link:hover {
+  color: #2563eb;
+}
+
+/* П4: личная неделя педагога — список по дням */
+.teacher-week-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.teacher-week-day {
+  flex: 1 1 230px;
+  min-width: 220px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  max-height: 480px;
+}
+.teacher-week-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.teacher-week-day-head .teacher-week-count {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+.teacher-week-day-body {
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+.teacher-week-empty {
+  color: #6b7280;
+  font-size: 12px;
+  padding: 22px 6px;
+  text-align: center;
+}
+.teacher-week-lesson {
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background: #fff;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.teacher-week-lesson:hover {
+  background: #eff6ff;
+  border-left-color: #2563eb;
+}
+.teacher-week-lesson td {
+  padding: 5px 8px;
+  font-size: 12.5px;
+  vertical-align: top;
+}
+.teacher-week-lesson .teacher-week-slot {
+  width: 56px;
+  font-weight: 700;
+  color: #334155;
+  white-space: nowrap;
+}
+.teacher-week-lesson .teacher-week-subj {
+  font-weight: 600;
+  color: #0f172a;
+}
+.teacher-week-lesson .teacher-week-cls {
+  width: 82px;
+  color: #475569;
+  white-space: nowrap;
+}
+.teacher-week-lesson .teacher-week-room {
+  width: 110px;
+  color: #475569;
+  white-space: nowrap;
+}
+
+/* ==================== RELATIONS ==================== */
+
+.relations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+.rel-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.rel-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rel-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rel-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rel-card-status {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.rel-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rel-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 8px;
+  background: #f9fafb;
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+.rel-key {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.rel-val {
+  color: #374151;
+  text-align: right;
+}
+
+.rel-unlink-btn {
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.rel-unlink-btn:hover {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.rel-confirm-text {
+  margin: 4px 0 12px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* ==================== MODALS, FORMS & GRIDS ==================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 480px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.modal-card.modal-wide {
+  max-width: 640px;
+}
+
+/* П10.1: форма педагога — пошире (640px + 20% ≈ 768px), внутренности растягиваются сами (1fr/100%) */
+.modal-card.modal-xwide {
+  max-width: 768px;
+}
+.modal-card.modal-wide {
+  max-width: 640px;
+}
+
+/* П10.1: форма педагога — пошире (640px + 20% ≈ 768px), внутренности растягиваются сами (1fr/100%) */
+.modal-card.modal-xwide {
+  max-width: 768px;
+}
+
+/* П10.2: защита от перекрытия кнопок — фиксированная высота контента, кнопки вынесены за прокрутку */
+.modal-card.modal-xwide .modal-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.modal-card.modal-xwide .modal-content-wrapper > *:not(.modal-actions) {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+}
+.modal-card.modal-xwide .modal-actions {
+  flex-shrink: 0;
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* А10: окно прогресса авторасстановки поверх сетки */
+.sched-solve-backdrop {
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sched-solve-card {
+  max-width: 460px;
+  width: min(460px, 92vw);
+  padding: 18px 20px 14px;
+  text-align: center;
+}
+.sched-solve-card .modal-top {
+  text-align: center;
+}
+.sched-solve-card .modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.sched-solve-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+.sched-solve-status {
+  font-size: 14px;
+  color: #1f2937;
+}
+.sched-solve-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #374151;
+}
+.sched-solve-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2563eb;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.sched-solve-dot.is-pulse {
+  opacity: 0.25;
+  transform: scale(0.75);
+}
+.sched-solve-best {
+  font-size: 13.5px;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.sched-solve-hint {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+.sched-solve-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #374151;
+  margin: 6px 0;
+}
+.sched-solve-policy {
+  font-size: 12.5px;
+  padding: 4px 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  max-width: 520px;
+}
+.sched-solve-policy-note {
+  font-size: 12px;
+  color: #9a3412;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin: 4px 0;
+  display: none;
+}
+.sched-solve-policy-note.is-visible {
+  display: block;
+}
+
+.grid-name {
+  display: inline-flex;
+  align-items: center;
+  min-width: max-content;
+  max-width: max-content;
+  width: max-content;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-break: keep-all;
+}
+.grid-name span, .grid-name b { white-space: nowrap; overflow: visible !important; text-overflow: clip !important; }
+.grid-active-chip { min-width: max-content; max-width: max-content; width: auto; flex: 0 0 auto; white-space: nowrap; overflow: visible !important; text-overflow: clip !important; }
+/* предки не должны резать текст чипа */
+.page-header, .page-header > div, #schedToolbar, .op-grid-note { overflow: visible !important; }
+.page-header h2 { overflow: visible !important; max-width: none !important; text-overflow: clip !important; }
+
+/* А15: компактные селектор режима и чекбокс «Кабинеты» у кнопки автогенерации (в духе У6). */
+.sched-solve-mode {
+  margin: 0 6px 0 2px;
+  padding: 2px 6px;
+  font-size: 12px;
+  height: 26px;
+  line-height: 22px;
+  vertical-align: middle;
+  border: 1px solid #c9d2de;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2933;
+}
+.sched-solve-rooms {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 6px 0 2px;
+  font-size: 12px;
+  color: #36414f;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.sched-solve-rooms input {
+  margin: 0 4px 0 0;
+  vertical-align: middle;
+}
+/* А16: окно автогенерации — растягиваемое, У10v2 (нейтральный фон, цветовые секции). */
+.modal-card.sched-autogen-card {
+  background: #f6f8fa; /* У10v2: нейтральный фон карточки */
+  border-radius: 14px;
+  width: min(740px, 94vw);
+  max-width: 900px;
+  height: min(720px, 86vh);
+  max-height: 900px;
+  resize: both;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 480px;
+  min-height: 420px;
+}
+.sched-autogen-backdrop { z-index: 10010; display: flex; align-items: center; justify-content: center; padding: 14px; }
+.sched-autogen-top { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; border-bottom: 1px solid #e3e9ee; background: #fbfcfd; }
+.sched-autogen-top .modal-close { position: static; margin: 0; }
+.sched-autogen-body { flex: 1 1 auto; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+.sched-autogen-foot { flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px 18px; border-top: 1px solid #e3e9ee; background: #f4f7f9; }
+.sched-autogen-pane { display: flex; flex-direction: column; gap: 14px; }
+.sched-autogen-section { background: #ffffff; border: 1px solid #e3e9ee; border-radius: 10px; padding: 14px 16px; }
+.sched-autogen-title { font-weight: 700; font-size: 13px; color: #0f172a; margin: 0 0 8px; letter-spacing: .2px; }
+.sched-autogen-hint { font-size: 12px; color: #64748b; line-height: 1.45; }
+.sched-autogen-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: #374151; margin: 6px 0; }
+.sched-autogen-row select.sched-solve-mode { margin: 0 6px 0 2px; }
+.sched-autogen-row #schedAutogenRoomsLabel { margin: 0; }
+.sched-autogen-modehint { font-size: 12px; color: #475569; line-height: 1.5; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 8px 10px; }
+/* У10v2: сводка — нейтральный фон карточки, никаких зелёных/жёлтых плашек. Цвет несут секции. */
+.sched-autogen-summary { font-size: 15px; line-height: 1.6; border-radius: 8px; padding: 10px 12px; margin: 2px 0 8px; border: 1px solid #e3e9ee; background: #ffffff; color: #334155; }
+.sched-autogen-summary.is-ok { color: #065f46; }
+.sched-autogen-summary.is-warn { color: #92400e; }
+.sched-autogen-summary.is-empty { color: #374151; }
+.sched-autogen-meta { font-size: 12.5px; color: #475569; margin-bottom: 6px; }
+.sched-autogen-sub { font-size: 12px; color: #64748b; font-weight: 400; }
+.sched-autogen-problems ul.sched-autogen-problem-list { margin: 0; padding-left: 18px; font-size: 12px; color: #475569; line-height: 1.6; max-height: 200px; overflow-y: auto; }
+.sched-autogen-problems li { margin: 2px 0; }
+.sched-autogen-empty { font-size: 12.5px; color: #64748b; font-style: italic; }
+.sched-autogen-report { margin: 0; font-size: 11.5px; line-height: 1.55; color: #334155; background: #f8fafc; border: 1px solid #e3e9ee; border-radius: 8px; padding: 8px 10px; max-height: 180px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* У10v2: цветовые секции «сделал/не сделал/встало с оговорками» — вертикальная полоса слева на всю секцию + точка-маркер того же цвета у каждой строки (буллет как в Word). Секции читаются по цвету без текста. */
+.sched-autogen-section { position: relative; background: #ffffff; }
+.sched-autogen-section.is-made { border-left: 5px solid #16a34a; }
+.sched-autogen-section.is-unmade { border-left: 5px solid #dc2626; }
+.sched-autogen-section.is-warned { border-left: 5px solid #eab308; }
+.sched-autogen-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; margin: 0 8px 0 0; vertical-align: middle; background: #94a3b8; }
+.sched-autogen-section.is-made .sched-autogen-dot { background: #16a34a; }
+.sched-autogen-section.is-unmade .sched-autogen-dot { background: #dc2626; }
+.sched-autogen-section.is-warned .sched-autogen-dot { background: #eab308; }
+.sched-autogen-made-row, .sched-autogen-unmade-row, .sched-autogen-warn-row { display: flex; align-items: center; font-size: 13px; color: #334155; line-height: 1.5; padding: 3px 0; }
+.sched-autogen-reason-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.sched-autogen-reason-list li { display: flex; align-items: flex-start; font-size: 12.5px; color: #475569; line-height: 1.5; }
+.sched-autogen-fullbreakdown { margin-top: 10px; }
+.sched-autogen-fullbreakdown .sched-autogen-report { max-height: 320px; }
+.sched-autogen-more { font-size: 12px; margin: 6px 0 2px; cursor: pointer; }
+
+/* У11: «Я не разместил» — строки красные (заголовок нагрузки), совет ниже мелко; клик ведёт к классу. */
+.sched-autogen-section.is-unmade .sched-autogen-reason-list { margin: 6px 0 0; padding: 0; }
+.sched-autogen-section.is-unmade .sched-autogen-reason-list li { cursor: pointer; }
+.sched-autogen-unmade-load { color: #b91c1c; font-weight: 600; display: inline-block; }
+.sched-autogen-section.is-unmade .sched-autogen-reason-list li:hover .sched-autogen-unmade-load { text-decoration: underline; }
+.sched-autogen-advice { color: #64748b; font-size: 12px; font-weight: 400; display: inline-block; margin-left: 6px; }
+.sched-autogen-more-rows { margin-top: 6px; }
+
+.modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tab-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #374151;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.tab-btn.active {
+  background: #e8f5e9;
+  border-color: #2e7d32;
+  color: #1b5e20;
+  font-weight: 600;
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  font-size: 1.15rem;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.modal-close:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  margin-bottom: 12px;
+}
+
+/* П10: форма педагога — 2 колонки: Предметы | Кабинеты, Недоступность: 1 смена | 2 смена */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.t-sec {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.two-col-grid .check-box-grid {
+  flex: 1 1 auto;
+}
+.two-col-off .t-sec > div {
+  flex: 1 1 auto;
+}
+.two-col-off .off-table {
+  height: 100%;
+}
+@media (max-width: 560px) {
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.form-row label,
+.form-grid label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #374151;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-card input,
+.modal-card select {
+  padding: 7px 9px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.modal-card input:focus,
+.modal-card select:focus {
+  outline: none;
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.15);
+}
+
+.modal-card textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  resize: vertical;
+}
+
+.modal-card textarea:focus {
+  outline: none;
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.15);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.check-inline {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 6px !important;
+  font-size: 0.82rem !important;
+  color: #4b5563 !important;
+  margin-top: 2px;
+}
+
+.check-inline input[type="checkbox"] {
+  width: auto !important;
+}
+
+.check-box-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px; /* уменьшено с 6px */
+  max-height: 110px;
+  overflow-y: auto;
+  padding: 4px; /* уменьшено с 6px */
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+}
+
+/* Бонус: плотнее сетка чекбоксов — уменьшенный шрифт меток */
+.check-box-grid .pill-check {
+  font-size: 0.75rem; /* было 0.82rem */
+}
+/* Бонус: плотнее сетка чекбоксов — уменьшенный шрифт меток */
+.check-box-grid .pill-check {
+  font-size: 0.75rem; /* было 0.82rem */
+}
+
+/* Классный руководитель — те же правила плотности сетки и шрифта */
+#teacherHomeroomClasses {
+  max-height: 110px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#teacherHomeroomClasses .pill-check {
+  font-size: 0.75rem;
+}
+/* П10.5: защита кнопок от перекрытия — абсолютное позиционирование */
+.modal-card.modal-xwide {
+  position: relative;
+  padding-bottom: 68px; /* высота кнопок (~36px) + отступ снизу (~32px) */
+}
+.modal-card.modal-xwide .modal-actions {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  left: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.modal-card.modal-xwide .modal-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 76px); /* высота окна минус высота кнопок с отступом */
+}
+.modal-card.modal-xwide .modal-content-wrapper > *:not(.modal-actions) {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+}
+/* Бонус: плотнее сетка чекбоксов — уменьшенный шрифт меток */
+.check-box-grid .pill-check {
+  font-size: 0.75rem; /* было 0.82rem */
+}
+
+/* Классный руководитель — те же правила плотности сетки и шрифта */
+#teacherHomeroomClasses {
+  max-height: 110px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#teacherHomeroomClasses .pill-check {
+  font-size: 0.75rem;
+}
+
+/* П10.4: защита кнопок от перекрытия — фиксированная высота контента, кнопки вынесены за прокрутку */
+.modal-card.modal-xwide .modal-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.modal-card.modal-xwide .modal-content-wrapper > *:not(.modal-actions) {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+}
+.modal-card.modal-xwide .modal-actions {
+  flex-shrink: 0;
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pill-check {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 5px !important;
+  padding: 3px 8px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-size: 0.82rem !important;
+  cursor: pointer;
+}
+
+.pill-check input[type="checkbox"] {
+  width: auto !important;
+  margin: 0;
+}
+
+.plan-grades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+}
+
+.plan-grade-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 7px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-size: 0.82rem;
+}
+
+.plan-grade-row.is-active {
+  border-color: #2e7d32;
+  background: #f0fdf4;
+}
+
+.plan-grade-row input[type="checkbox"] {
+  width: auto !important;
+  margin: 0;
+}
+
+.plan-hours-input {
+  width: 46px !important;
+  padding: 2px 4px !important;
+  font-size: 0.82rem !important;
+  text-align: center;
+}
+
+.off-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+
+.off-table th,
+.off-table td {
+  border: 1px solid #e5e7eb;
+  text-align: center;
+  padding: 4px 5px;
+}
+
+.off-table th {
+  background: #f3f4f6;
+  font-weight: 600;
+  color: #374151;
+}
+
+.off-day-btn {
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  color: #1f2937;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.off-day-btn:hover {
+  background: #e5e7eb;
+}
+
+.off-cell {
+  cursor: pointer;
+  user-select: none;
+  background: #ffffff;
+  color: #166534;
+  transition: background 0.1s;
+}
+
+.off-cell:hover {
+  background: #f3f4f6;
+}
+
+.off-cell.is-off {
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 700;
+}
+
+.empty-select-hint,
+.link-empty-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  background: #f9fafb;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+/* ==================== STATUS MESSAGES ==================== */
+
+/* О6: скрываемая подпись-«комментарий» (постоянное/временное) с крестиком */
+.str-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 6px 0 4px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #5b6572;
+  background: #f4f7fb;
+  border: 1px solid #dbe4f0;
+  border-radius: 8px;
+}
+.str-hint .str-hint-t { flex: 1 1 auto; }
+.str-hint .str-hint-x, .str-hint .str-hint-dim {
+  flex: 0 0 auto;
+  height: 20px;
+  padding: 0 7px;
+  font-size: 12px;
+  color: #7a8494;
+  background: #e8eef6;
+  border: 1px solid #cdd9e8;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.str-hint .str-hint-x:hover, .str-hint .str-hint-dim:hover { color: #374151; background: #dfe7f2; }
+.str-guide-banner { display: block; }
+#strGuideBanner { display: none; }
+#strGuideBanner.on { display: block; padding: 6px 12px; background: #fff8e1; border-bottom: 1px solid #e6dcab; }
+#strGuideBanner .str-hint { display: inline-flex; width: 100%; box-sizing: border-box; }
+
+/* О7: кандидаты замены в форме Оперативки и в подсказке Проверок сетки */
+.op-cands { margin-top: 4px; }
+.op-cands-title { font-size: 12px; font-weight: 600; color: #374151; margin: 4px 0 3px; }
+.op-cand-chip { display: inline-block; margin: 2px 4px 2px 0; padding: 3px 9px; font-size: 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f1f5f9; cursor: pointer; }
+.op-cand-chip.op-cand-same { border-color: #16a34a; background: #ecfdf5; font-weight: 600; }
+.op-cands-empty { font-size: 12px; color: #b45309; margin: 4px 0; }
+.op-cands-hint { font-size: 11.5px; color: #6b7280; margin-top: 4px; }
+.sched-issue-repl { margin-left: 6px; }
+.sched-issue-cands { display: inline-block; margin-left: 6px; }
+.sched-issue-cand-chip { display: inline-block; margin: 2px 4px 2px 0; padding: 3px 9px; font-size: 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f1f5f9; cursor: pointer; }
+.sched-issue-cand-chip.sched-cand-same { border-color: #16a34a; background: #ecfdf5; font-weight: 600; }
+.sched-issue-cands-empty { display: inline-block; font-size: 12px; color: #b45309; margin-left: 6px; }
+
+.msg-ok {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin: 8px 0;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.msg-muted {
+  color: #4b5563;
+  font-size: 0.85rem;
+  margin: 6px 0;
+}
+
+.msg-err {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 7px 10px;
+  border-radius: 6px;
+  margin: 6px 0;
+  font-size: 0.88rem;
+}
+
+.msg-skip {
+  color: #854d0e;
+  background: #fefce8;
+  border: 1px solid #fde047;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin: 8px 0;
+  font-size: 0.88rem;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+/* ==================== SCHEDULE OVERVIEW GRID ==================== */
+
+.ov-scale-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #374151;
+}
+
+.ov-scale-select {
+  padding: 4px 7px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 12.5px;
+}
+
+.ov-stage {
+  display: block;
+}
+
+.ov-stage.is-fit .ov-col-class,
+.ov-stage.is-fit .ov-cell {
+  min-width: 0;
+  max-width: none;
+  width: auto;
+}
+
+.ov-stage.is-fit .ov-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.ov-scroll {
+  max-height: calc(100vh - 132px);
+  overflow: auto;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.ov-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  width: max-content;
+}
+
+.ov-table th,
+.ov-table td {
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1px 5px;
+  font-size: 11px;
+  line-height: 1.12;
+  box-sizing: border-box;
+}
+
+/* Шапка столбцов: закреплена сверху при вертикальной прокрутке */
+.ov-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+  text-align: center;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  border-bottom: 2px solid #94a3b8;
+}
+
+.ov-corner-day {
+  left: 0;
+  z-index: 30 !important;
+  width: 22px;
+  min-width: 22px;
+}
+
+.ov-corner-num {
+  left: 22px;
+  z-index: 30 !important;
+  width: 54px;
+  min-width: 54px;
+}
+
+.ov-col-class {
+  min-width: 112px;
+  max-width: 148px;
+  cursor: pointer;
+}
+.ov-col-class.is-shift-divider {
+  border-left: 3px solid #334155;
+}
+
+.ov-col-class:hover {
+  background: #e2e8f0;
+}
+
+/* Столбец «день»: закреплён слева при горизонтальной прокрутке */
+.ov-day-th {
+  position: sticky;
+  left: 0;
+  z-index: 15;
+  width: 22px;
+  min-width: 22px;
+  text-align: center;
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  font-size: 10.5px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  border-right: 1px solid #cbd5e1;
+  border-bottom: 2px solid #94a3b8;
+}
+
+/* Столбец «№»: закреплён слева при горизонтальной прокрутке */
+.ov-num-th {
+  position: sticky;
+  left: 22px;
+  z-index: 14;
+  width: 54px;
+  min-width: 54px;
+  text-align: left;
+  background: #ffffff;
+  color: #334155;
+  font-weight: 600;
+  border-right: 2px solid #cbd5e1;
+}
+
+.ov-num-th.is-row-zebra {
+  background: #f3f4f6;
+}
+
+
+
+.ov-num-val {
+  display: inline-block;
+  min-width: 12px;
+  text-align: center;
+}
+
+.ov-shift2-pipe {
+  font-size: 10px;
+  font-weight: 500;
+  color: #475569;
+  white-space: nowrap;
+}
+
+/* Утолщённый разделитель между днями */
+.ov-day-tbody tr:last-child th,
+.ov-day-tbody tr:last-child td {
+  border-bottom: 2px solid #94a3b8;
+}
+
+.ov-day-tbody:last-child tr:last-child th,
+.ov-day-tbody:last-child tr:last-child td {
+  border-bottom: none;
+}
+
+/* У5: строка классных руководителей под последним днём сетки — мелкий шрифт, без слова «Кл.рук.»,
+   у класса без классрука — прочерк «—». Отдельная строка (tfoot), не трогает высоты дней. */
+.ov-homeroom-foot tr th,
+.ov-homeroom-foot tr td {
+  border-top: 2px solid #94a3b8;
+  font-size: 9.5px;
+  cursor: default;
+  background: #f8fafc;
+}
+.ov-homeroom-foot .ov-corner-day,
+.ov-homeroom-foot .ov-corner-num {
+  background: #f8fafc;
+}
+.ov-homeroom-cell {
+  height: 22px;
+  color: #334155;
+}
+.ov-homeroom-cell strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Компактная ячейка: 5 дней x 9 строк (~30px/строку) влезают без вертикального скролла */
+.ov-cell {
+  min-width: 112px;
+  max-width: 148px;
+  height: 22px;
+  background: #ffffff;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* Зебра по строкам уроков */
+.ov-cell.is-row-zebra {
+  background: #f3f4f6;
+}
+
+/* Бледный тинт сегодняшнего дня поверх строковой зебры */
+.ov-day-tbody.is-today-day .ov-cell:not(.is-out):not(.is-filled),
+.ov-day-th.is-today-day,
+.ov-num-th.is-today-day {
+  background: #f6fafe;
+}
+
+.ov-day-tbody.is-today-day .ov-cell.is-row-zebra:not(.is-out):not(.is-filled),
+.ov-num-th.is-today-day.is-row-zebra {
+  background: #eff6fc;
+}
+
+/* Штриховка слотов вне смены класса */
+.ov-cell.is-out {
+  background-color: #eef1f4;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    rgba(100, 116, 139, 0.16) 5px,
+    rgba(100, 116, 139, 0.16) 10px
+  );
+  cursor: default;
+}
+
+.ov-cell.is-selected {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.ov-cell-line1,
+.ov-cell-line2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ov-cell-line1 {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.ov-cell-line2 {
+  font-size: 9.5px;
+  color: #475569;
+}
+
+.ov-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  padding: 5px 10px;
+  width: fit-content;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #1e293b;
+}
+
+/* Нейтральный тост в углу экрана */
+.ov-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 3000;
+  max-width: 420px;
+  padding: 10px 32px 10px 14px;
+  border-radius: 6px;
+  background: #334155;
+  color: #f8fafc;
+  font-size: 12.5px;
+  line-height: 1.35;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+  opacity: 0;
+  pointer-events: auto; /* У9: крестик баннера должен ловить клики (было none — баннер висел без ручного скрытия) */
+  transition: opacity 0.2s ease;
+}
+
+.ov-toast.is-visible {
+  opacity: 1;
+}
+
+.ov-toast-close {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  min-width: 18px;
+  padding: 2px 4px;
+  background: none;
+  border: none;
+  color: #f8fafc;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.72;
+}
+
+.ov-toast-close:hover {
+  opacity: 1;
+}
+
+/* ==================== SCHEDULE BASKET & POPOVER ==================== */
+
+.ov-basket {
+  margin-top: 8px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.ov-basket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #f8fafc;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.ov-basket-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.ov-bcard {
+  min-width: 165px;
+  max-width: 220px;
+  padding: 6px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 11.5px;
+}
+
+.ov-bcard:hover {
+  background: #f8fafc;
+}
+
+.ov-bcard-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.ov-bcard-rem {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.ov-bcard-sub {
+  font-size: 10.5px;
+  color: #475569;
+  margin-bottom: 2px;
+}
+
+.ov-bcard-line {
+  font-size: 11px;
+  color: #334155;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ov-bcard-line.is-muted {
+  color: #64748b;
+}
+
+.ov-place-popover {
+  position: fixed;
+  z-index: 9999;
+  width: max-content;
+  max-width: 240px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px 5px;
+  background: #ffffff;
+  border: 1px solid #64748b;
+  border-radius: 5px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+}
+
+.ov-pm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 10.5px;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.ov-pm-close {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.ov-pm-close:hover {
+  color: #0f172a;
+}
+
+.ov-pm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ov-pm-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ov-pm-subj-btn {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 11px;
+  line-height: 1.15;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ov-pm-subj-btn:hover {
+  background: #e2e8f0;
+}
+
+.ov-pm-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 135px;
+}
+
+.ov-pm-rem {
+  margin-left: auto;
+  padding-left: 4px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.ov-pm-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ov-pm-statusline {
+  min-height: 16px;
+  font-size: 11px;
+  color: #64748b;
+  padding: 2px 2px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ov-pm-x2 {
+  flex: 0 0 auto;
+  padding: 2px 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 10px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.ov-pm-x2:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.ov-pm-x2:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ov-pm-x2.is-pair-priority {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.ov-pm-empty {
+  font-size: 11px;
+  color: #64748b;
+  padding: 2px 4px;
+  white-space: nowrap;
+}
+
+.btn-mini.is-pair-priority {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+/* classes replacing repeated inline style attrs in ui/*.js (cleanup 2026-12-03) */
+.c-none{display:none}
+.c-left{text-align:left}
+.c-m0{margin-top:0}
+.c-mb0{margin-bottom:0}
+.c-pad-sm{font-size:14px;padding:6px 8px}
+/* В14: всплывашка занятой ячейки — фиксированная ширина, рост только по высоте,
+   кнопки блока предмета сеткой 2 колонки с переносом, подписи не обрезаются,
+   горизонтальной прокрутки нет (контент помещается). */
+#schedOccupiedPopover {
+  width: 340px !important;
+  min-width: 280px !important;
+  max-width: min(360px, calc(100vw - 32px)) !important;
+  box-sizing: border-box !important;
+  max-height: min(70vh, 560px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+#schedOccupiedPopover .ov-pm-head { white-space: normal !important; }
+#schedOccupiedPopover .ov-pm-row { flex-wrap: wrap !important; }
+#schedOccupiedPopover .ov-pm-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+}
+#schedOccupiedPopover .ov-pm-actions .btn-mini {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.25 !important;
+}
+#schedOccupiedPopover .ov-pm-room-list {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+}
+#schedOccupiedPopover .ov-pm-room-list.is-open { display: grid; }
+#schedOccupiedPopover .ov-pm-subj-btn {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  justify-content: center !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  text-align: center !important;
+}
+#schedOccupiedPopover .ov-pm-actions .btn-mini[data-occ-room-list] {
+  background: #e8f0fe !important;
+  border-color: #93c5fd !important;
+  font-weight: 500 !important;
+}
+#schedOccupiedPopover .ov-pm-actions .btn-mini[data-occ-room-list].active {
+  background: #bfdbfe !important;
+  border-color: #3b82f6 !important;
+  font-weight: 600 !important;
+}
+#schedOccupiedPopover .ov-pm-block,
+#schedOccupiedPopover .ov-pm-empty { white-space: normal !important; overflow-wrap: break-word !important; }
+#schedOccupiedPopover .ov-pm-name { overflow: visible !important; text-overflow: clip !important; max-width: none !important; white-space: normal !important; }
+.c-mb{margin-bottom:10px}
+.c-flex-col{display:flex;flex-direction:column;gap:4px;margin:0;font-size:13px}
+.c-pad-md{font-size:14px;padding:7px 14px}
+.c-right{text-align:right}
+.c-w100{width:100%;border-collapse:collapse}
+.c-w130{width:130px}
+
+/* ----- Сетка расписания: проверки, свободные варианты, панель проблем (ТЗ неделя 2) ----- */
+.ov-legend { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 2px 6px; flex-wrap: nowrap; white-space: nowrap; }
+.ov-legend strong { cursor: pointer; }
+.ov-legend .class-meta { font-size: 11px; color: #94a3b8; }
+
+/* У6: корзина часов — на виду, но компактно */
+.ov-basket { margin-top: 8px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12.5px; }
+.ov-basket-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 10px; background: #f8fafc; cursor: pointer; font-size: 12.5px; }
+.ov-basket-grid { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 10px; }
+
+.ov-cell.is-issue {
+  box-shadow: inset 0 0 0 2px #dc2626 !important;
+  background-color: #fef2f2 !important;
+}
+.ov-cell.is-clarify {
+  box-shadow: inset 0 0 0 2px #f59e0b !important;
+}
+.ov-cell.is-free-slot {
+  outline: 2px dashed #16a34a;
+  outline-offset: -2px;
+  background-color: #f0fdf4 !important;
+}
+.ov-cell.is-selected.is-free-slot {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.ov-col-class.is-today-day {
+  background: #f6fafe;
+}
+
+.sched-issues-panel {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9000;
+  padding: 16px;
+}
+.sched-issues-card {
+  background: #ffffff;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 78vh;
+  overflow-y: auto;
+  padding: 16px 18px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+}
+.sched-issues-card h4 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #111827;
+}
+.sched-issues-empty {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+.sched-issues-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sched-issues-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+.sched-issues-list li:hover { background: #f3f4f6; }
+.sched-issues-list .ii-kind-conflict { color: #b91c1c; font-weight: 600; }
+.sched-issues-list .ii-kind-clarify { color: #b45309; font-weight: 600; }
+.sched-issues-close {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+#schedUndoBtn:disabled, #schedRedoBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.ov-shift-switch { display: flex; gap: 6px; margin-left: 6px; }
+
+.ov-place-popover .ov-pm-x2.is-pair-priority { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+
+/* занятый кабинет серым в списке «Сменить кабинет» */
+.ov-room-disabled { opacity: 0.45; cursor: not-allowed; }
+.ov-room-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 4px; font-size: 12px; }
+
+/* ----- Сетка расписания: произвольный урок «вне плана» (ТЗ §11) ----- */
+.ov-cell.is-offplan {
+  background-image: repeating-linear-gradient(-45deg, #fff7ed, #fff7ed 6px, #fed7aa 6px, #fed7aa 9px);
+  background-color: #fff7ed !important;
+  box-shadow: inset 0 0 0 1px #f59e0b;
+}
+.ov-cell.is-offplan.is-filled .ov-cell-line1 { color: #9a3412; font-weight: 600; }
+
+/* бейдж «2 смена» в шапке вида «Школа» (только классы 2-й смены, односменная — чисто) */
+.ov-shift-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #785a12;
+  background: #fef3c7;
+  border: 1px solid #f59e0b40;
+  vertical-align: middle;
+}
+
+/* К6: класс недоступен в слот — диагональная штриховка (незанятая клетка) */
+.ov-cell.is-unavail {
+  background: repeating-linear-gradient(45deg, #e2e8f0 0 6px, #f8fafc 6px 12px);
+  cursor: not-allowed;
+}
+.ov-cell.is-unavail.is-filled { background: repeating-linear-gradient(45deg, #fee2e2 0 6px, #fff5f4 6px 12px); }
+
+/* §3 drag&drop: фантом карточки, подсветка целевой клетки, исходная клетка, курсор */
+#schedDragPhantom {
+  position: fixed;
+  z-index: 10001;
+  pointer-events: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .35);
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ov-cell.ov-drag-over { outline: 2px dashed #2563eb; outline-offset: -2px; }
+.ov-drag-phantom .ov-phantom-line2 { font-weight: 400; font-size: 10.5px; color: #64748b; margin-top: 2px; }
+.ov-cell.ov-drag-source { opacity: .35; filter: saturate(.6); }
+body.ov-dragging { cursor: grabbing; }
+body.ov-dragging .ov-cell { cursor: grabbing; }
+
+/* §4 массовое удаление: рамка выделения диапазона (как в Excel) + мини-панель «Удалить» */
+body.ov-marquee { cursor: crosshair; }
+body.ov-marquee .ov-cell { cursor: crosshair; }
+.ov-cell.ov-marquee-selected { outline: 2px solid #2563eb; outline-offset: -2px; background: rgba(37,99,235,.10); }
+#schedMarqueePanel { position: fixed; z-index: 10003; display: none; align-items: center; gap: 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 6px 16px rgba(15,23,42,.25); padding: 6px 10px; font-size: 13px; pointer-events: auto; }
+#schedMarqueePanel .sched-marquee-count { font-weight: 700; color: #0f172a; white-space: nowrap; }
+#schedMarqueePanel .btn-marquee-del { background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 6px 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
+#schedMarqueePanel .btn-marquee-del:hover { background: #b91c1c; }
+#schedMarqueePanel .btn-marquee-clear { background: #e2e8f0; color: #334155; border: none; border-radius: 6px; padding: 6px 10px; font-weight: 600; font-size: 12px; cursor: pointer; }
+#schedMarqueePanel .btn-marquee-clear:hover { background: #cbd5e1; }
+#schedMarqueePanel .btn-marquee-cross { background: #fff; color: #64748b; border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 9px; min-width: 26px; font-size: 15px; line-height: 1; cursor: pointer; }
+#schedMarqueePanel .btn-marquee-cross:hover { color: #dc2626; border-color: #dc2626; background: #fef2f2; }
+
+/* свободные варианты постановки: рамка цвета предмета (не оранжевый/жёлтый — они «уточнить») */
+.ov-cell.is-free-slot { outline-offset: -2px; }
+
+/* К6: недоступность класса — бейдж в шапке колонки (вид «Школа») + строка статуса (вид «Класс») */
+.ov-k6-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7c2d12;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  vertical-align: middle;
+  cursor: inherit;
+}
+.ov-k6-status { font-size: 12px; color: #b91c1c; margin: 2px 0 8px; }
+
+/* К6: штриховка клетки недоступного класса (оба вида) */
+.ov-cell.is-unavail {
+  background: repeating-linear-gradient(45deg, #e2e8f0 0 6px, #f8fafc 6px 12px);
+  cursor: not-allowed;
+}
+.ov-cell.is-unavail.is-filled { background: repeating-linear-gradient(45deg, #fee2e2 0 6px, #fff5f4 6px 12px); }
+
+/* личные недели (§6): недоступность учителя на слоте — диагональная штриховка */
+.ov-cell.is-off-t {
+  background: repeating-linear-gradient(45deg, #e9ecef 0 6px, #f8f9fa 6px 12px);
+  cursor: not-allowed;
+}
+.ov-cell.is-off-t.is-filled { background: repeating-linear-gradient(45deg, #fdecea 0 6px, #fff5f4 6px 12px); }
+.ov-personal .ov-col-class { min-width: 96px; max-width: 140px; }
+.ov-view-switch { display:inline-flex; gap:2px; margin-right:6px; }
+
+/* § Нагрузка/Кабинет: педагоги строками, дни x физические слоты столбцами */
+.ov-personal .ov-table th.ov-col-class { position: sticky; left: 0; z-index: 3; background: #f1f5f9; font-weight: 600; white-space: nowrap; }
+.ov-personal .ov-person-name { min-width: 132px; max-width: 176px; }
+.ov-personal .ov-room-cell { min-width: 64px; max-width: 112px; font-size: 12px; color: #334155; }
+.ov-personal .ov-col-day { background: #e2e8f0; font-weight: 700; }
+.ov-personal .ov-day-tbody tr:nth-child(even) td { background: #f8fafc; }
+.ov-personal .ov-day-start { border-left: 3px solid #334155; }
+.ov-personal .ov-seam-cell .ov-shift2-pipe { color: #64748b; font-size: 10.5px; margin-left: 1px; }
+.ov-personal th.ov-col-day.is-today-day { background: #dbeafe; }
+.ov-personal .ov-cell { max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+/* Нагрузка/Кабинет: фиксированная раскладка таблицы */
+.ov-personal .ov-table { 
+    table-layout: fixed; 
+    width: auto !important; /* Таблица не растягивается на весь экран */
+    min-width: 100%; /* Занимает минимум ширину контента */
+}
+
+/* Колонки слотов времени: узкие и РАВНЫЕ */
+.ov-personal .ov-col-num, .ov-personal .ov-seam-cell { 
+    width: 46px !important; 
+    min-width: 46px !important; 
+    max-width: 46px !important; 
+    padding: 3px 2px !important; 
+    font-size: 11.5px !important; 
+    text-align: center !important; 
+}
+
+/* В3: колонка с именем педагога в личных видах «Нагрузки»/«Кабинеты» — ФИО сокращено до 3 букв, колонка узкая и стабильная (не разъезжается на полные ФИО). */
+.ov-personal .ov-col-class, .ov-personal .ov-person-name, .ov-personal th.ov-person-name-corner { 
+    width: 70px !important; 
+    min-width: 70px !important; 
+    max-width: 70px !important; 
+    padding: 3px 6px !important; 
+    font-size: 12px !important; 
+    font-weight: 600 !important; 
+    white-space: nowrap !important; 
+    overflow: hidden !important; 
+    text-overflow: ellipsis !important; 
+}
+
+/* Колонка кабинета: фиксированная ширина */
+.ov-personal .ov-room-cell { 
+    width: 70px !important; 
+    min-width: 70px !important; 
+    max-width: 70px !important; 
+    padding: 3px 4px !important; 
+    font-size: 12px !important; 
+    text-align: center !important; 
+}
+
+/* Ячейки слотов времени: фиксированная ширина, равная для всех */
+.ov-personal .ov-cell { 
+    width: 46px !important; 
+    min-width: 46px !important; 
+    max-width: 46px !important; 
+    padding: 3px 4px !important; 
+    font-size: 11.5px !important; 
+    overflow: hidden !important; 
+    text-overflow: ellipsis !important; 
+    white-space: nowrap !important; 
+}
+
+/* Для заполненных ячеек разрешаем перенос текста внутри ячейки, если нужно */
+.ov-personal .ov-cell.is-filled .ov-cell-line1 { 
+    white-space: normal !important; 
+    overflow-wrap: break-word !important; 
+}
+
+/* Нагрузка/Кабинет: фиксированная раскладка таблицы */
+.ov-personal .ov-table { 
+    table-layout: fixed; 
+    width: auto !important; /* Таблица не растягивается на весь экран */
+    min-width: 100%; /* Занимает минимум ширину контента */
+}
+
+/* Колонки слотов времени: узкие и РАВНЫЕ */
+.ov-personal .ov-col-num, .ov-personal .ov-seam-cell { 
+    width: 46px !important; 
+    min-width: 46px !important; 
+    max-width: 46px !important; 
+    padding: 3px 2px !important; 
+    font-size: 11.5px !important; 
+    text-align: center !important; 
+}
+
+/* В3: колонка с именем педагога в личных видах «Нагрузки»/«Кабинеты» — ФИО сокращено до 3 букв, колонка узкая и стабильная (не разъезжается на полные ФИО). */
+.ov-personal .ov-col-class, .ov-personal .ov-person-name, .ov-personal th.ov-person-name-corner { 
+    width: 70px !important; 
+    min-width: 70px !important; 
+    max-width: 70px !important; 
+    padding: 3px 6px !important; 
+    font-size: 12px !important; 
+    font-weight: 600 !important; 
+    white-space: nowrap !important; 
+    overflow: hidden !important; 
+    text-overflow: ellipsis !important; 
+}
+
+/* Колонка кабинета: фиксированная ширина */
+.ov-personal .ov-room-cell { 
+    width: 70px !important; 
+    min-width: 70px !important; 
+    max-width: 70px !important; 
+    padding: 3px 4px !important; 
+    font-size: 12px !important; 
+    text-align: center !important; 
+}
+
+/* Ячейки слотов времени: фиксированная ширина, равная для всех */
+.ov-personal .ov-cell { 
+    width: 46px !important; 
+    min-width: 46px !important; 
+    max-width: 46px !important; 
+    padding: 3px 4px !important; 
+    font-size: 11.5px !important; 
+    overflow: hidden !important; 
+    text-overflow: ellipsis !important; 
+    white-space: nowrap !important; 
+}
+/* ==================== ОПЕРАТИВКА (О2) ==================== */
+.op-caption { color: #64748b; font-size: 0.85rem; margin-top: 2px; }
+.op-toolbar { display: flex; align-items: center; gap: 12px; margin: 14px 0 10px; flex-wrap: wrap; }
+.op-hint { color: #94a3b8; font-size: 0.8rem; font-style: italic; }
+.op-empty-box { background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 22px 26px; margin: 10px 0; }
+.op-empty-title { font-weight: 700; color: #0f172a; margin-bottom: 8px; font-size: 1.05rem; }
+.op-empty-text { color: #475569; line-height: 1.5; font-size: 0.92rem; }
+.op-rules { margin: 10px 0; }
+.op-rules-head { display: flex; align-items: baseline; gap: 10px; }
+.op-rules-head h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.op-count { background: #e8f5e9; color: #1b5e20; border-radius: 999px; padding: 2px 9px; font-size: 0.8rem; font-weight: 600; }
+.op-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
+.op-table th, .op-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; vertical-align: middle; }
+.op-table th { background: #f8fafc; color: #475569; font-weight: 600; }
+.op-kind-chip { display: inline-block; background: #eef6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 999px; padding: 2px 9px; font-size: 0.78rem; white-space: nowrap; }
+.op-del-btn { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 6px; padding: 3px 9px; font-size: 0.78rem; }
+.op-del-btn:hover { background: #fecaca; }
+.op-forms { margin: 18px 0 40px; }
+.op-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.op-tab-btn { padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; color: #374151; font-size: 0.85rem; cursor: pointer; }
+.op-tab-btn.active { background: #e8f5e9; border-color: #86efac; color: #166534; font-weight: 600; }
+.op-form { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.op-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.op-row label { min-width: 150px; color: #475569; font-size: 0.88rem; }
+.op-row select, .op-row input[type=text] { padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; }
+.op-days { display: flex; flex-wrap: wrap; gap: 8px; }
+.op-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #d1d5db; border-radius: 999px; padding: 3px 9px; background: #fff; font-size: 0.85rem; cursor: pointer; }
+.op-chip input[type=checkbox] { accent-color: #166534; width: 15px; height: 15px; }
+.op-day-rows { margin-bottom: 10px; }
+.op-day-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.op-day-row select { min-width: 90px; }
+.op-day-row input[type=text] { min-width: 200px; }
+.op-row-del { background: none; border: 1px solid #cbd5e1; border-radius: 6px; color: #64748b; width: 26px; height: 26px; font-size: 1rem; cursor: pointer; line-height: 1; }
+.op-row-del:hover { color: #b91c1c; border-color: #fecaca; }
+.op-add-day { padding: 5px 11px; border: 1px dashed #94a3b8; border-radius: 8px; background: #f8fafc; color: #475569; font-size: 0.85rem; cursor: pointer; margin-right: 6px; }
+.op-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.op-msg { font-size: 0.83rem; color: #64748b; }
+.op-msg.op-err { color: #b91c1c; font-weight: 600; }
+.op-msg.op-ok { color: #166534; font-weight: 600; }
+.btn-danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+.btn-danger:hover { background: #b91c1c; border-color: #b91c1c; }
+
+/* Для заполненных ячеек разрешаем перенос текста внутри ячейки, если нужно */
+.ov-personal .ov-cell.is-filled .ov-cell-line1 { 
+    white-space: normal !important; 
+    overflow-wrap: break-word !important; 
+}
+
+/* Убираем конфликтующие ограничения на текст внутри ячеек */
+.ov-personal .ov-cell, .ov-personal .ov-cell-line1, .ov-personal .ov-cell-line2 { 
+    max-width: none !important; 
+    min-width: 0 !important; 
+    white-space: normal !important; 
+    overflow: visible !important; 
+    text-overflow: clip !important; 
+}
+/* Нагрузка/Кабинет: узкие ячейки, фиксированная раскладка таблицы */
+.ov-personal .ov-table { table-layout: fixed; width: 100%; }
+.ov-personal .ov-col-num, .ov-personal .ov-seam-cell { min-width: 38px; max-width: 46px; padding: 3px 2px; font-size: 11.5px; }
+.ov-personal .ov-col-day { min-width: 38px; padding: 3px 4px; font-size: 11.5px; }
+
+/* ИЗМЕНЕНО: Увеличено min-width для имени педагога */
+.ov-personal .ov-person-name { 
+    min-width: 140px; /* Было 104px - увеличено для читаемости ФИО */
+    max-width: 170px; /* Ограничение сверху, чтобы не ломать верстку */
+    font-size: 12px; 
+}
+
+/* ИЗМЕНЕНО: Увеличено min-width для номера кабинета */
+.ov-personal .ov-room-cell { 
+    min-width: 65px; /* Было 52px - увеличено для номеров типа "Спортзал" или двузначных номеров */
+    max-width: 90px; /* Было 76px */
+    font-size: 11.5px; 
+}
+
+/* ИЗМЕНЕНО: Ячейки слотов теперь могут подстраиваться под контент лучше, 
+   либо оставляем фиксированную ширину, но убираем конфликтующее ограничение на текст внутри */
+.ov-personal .ov-cell { 
+    min-width: 44px; 
+    max-width: 60px; /* Было 56px */
+    padding: 3px 4px; 
+    font-size: 11.5px; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+}
+.ov-personal .ov-cell.is-filled .ov-cell-line1 { white-space: nowrap; }
+.ov-personal .ov-cell.is-filled { background-clip: content-box; }
+.ov-personal .ov-room-corner { min-width: 52px; max-width: 76px; }
+
+/* Нагрузка/Кабинет (В33): колонки слотов узкие и РАВНЫЕ (одна фиксированная ширина, не по содержимому); «Педагог»/«Каб.» не сжимается */
+.ov-personal .ov-table { table-layout: fixed; width: 100%; }
+.ov-personal .ov-scroll, .ov-personal { overflow-x: auto; }
+/* Колонка с именем педагога: достаточно широкая для ФИО */
+.ov-personal .ov-col-class, .ov-personal .ov-person-name { 
+    min-width: 150px; 
+    max-width: 240px; 
+    width: auto; 
+    font-size: 12px; 
+    font-weight: 600; 
+/* Н4-12: заголовок таблицы смены + две таблицы смен рядом для формы недоступностей оперативки */
+.op-grid-title { font-weight: 700; font-size: 12px; color: #334155; margin: 6px 0 2px; }
+.op-day-grid .op-grid { margin-right: 14px; }
+.op-day-grid .op-grid:last-child { margin-right: 0; }
+.op-day-grid .op-grid th.op-ag-corner { cursor: default; }
+.op-day-grid .op-cell { min-width: 24px; }
+}
+
+/* Колонка кабинета: достаточно широкая для номеров и названий */
+.ov-personal .ov-room-cell { 
+    min-width: 70px; 
+    max-width: 130px; 
+    width: auto; 
+    font-size: 12px; 
+    color: #334155; 
+}
+
+/* Принудительно задаем ширину колонкам заголовков и ячеек таблицы */
+.ov-personal .ov-table th.ov-col-class, 
+.ov-personal .ov-table td.ov-col-class,
+.ov-personal .ov-table th.ov-room-cell, 
+.ov-personal .ov-table td.ov-room-cell {
+    width: auto !important;
+    min-width: 150px !important;
+    max-width: 240px !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    text-overflow: clip !important;
+}
+
+/* Для ячеек слотов оставляем фиксированную ширину, но убираем обрезание текста */
+.ov-personal .ov-cell { 
+    width: 46px; 
+    min-width: 46px; 
+    max-width: 46px; 
+    padding: 3px 4px; 
+    font-size: 11.5px; 
+    overflow: hidden; 
+    text-overflow: clip; /* Вместо ellipsis */
+    white-space: normal; /* Разрешаем перенос */
+}
+
+.ov-personal .ov-cell.is-filled .ov-cell-line1 { 
+    white-space: normal; 
+    overflow-wrap: break-word; 
+}
+.ov-personal .ov-col-class, .ov-personal .ov-person-name { 
+    min-width: 150px; 
+    max-width: 240px; 
+    width: auto; 
+    font-size: 12px; 
+    font-weight: 600; 
+}
+
+.ov-personal .ov-room-cell { 
+    min-width: 70px; 
+    max-width: 130px; 
+    width: auto; 
+    font-size: 12px; 
+    color: #334155; 
+}
+
+/* Ключевое исправление: принудительно задаем ширину колонок и разрешаем тексту занимать место */
+.ov-personal .ov-table th.ov-col-class, 
+.ov-personal .ov-table td.ov-col-class,
+.ov-personal .ov-table th.ov-room-cell, 
+.ov-personal .ov-table td.ov-room-cell {
+    width: auto !important;
+    min-width: 150px !important;
+    max-width: 240px !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    text-overflow: clip !important;
+}
+
+/* Для ячеек слотов оставляем фиксированную ширину, но убираем обрезание текста */
+.ov-personal .ov-cell { 
+    width: 46px; 
+    min-width: 46px; 
+    max-width: 46px; 
+    padding: 3px 4px; 
+    font-size: 11.5px; 
+    overflow: hidden; 
+    text-overflow: clip; /* Вместо ellipsis */
+    white-space: normal; /* Разрешаем перенос */
+}
+
+.ov-personal .ov-cell.is-filled .ov-cell-line1 { 
+    white-space: normal; 
+    overflow-wrap: break-word; 
+}
+.ov-personal .ov-col-num, .ov-personal .ov-seam-cell { width: 46px; min-width: 46px; max-width: 46px; padding: 3px 2px; font-size: 11.5px; }
+.ov-personal .ov-cell { width: 46px; min-width: 46px; max-width: 46px; padding: 3px 4px; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; }
+.ov-personal .ov-col-class, .ov-personal .ov-person-name { min-width: 150px; max-width: 240px; width: auto; }
+.ov-personal .ov-room-cell { min-width: 70px; max-width: 130px; width: auto; font-size: 12px; }
+.ov-personal .ov-cell, .ov-personal .ov-cell-line1, .ov-personal .ov-cell-line2 { max-width: none; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; }
+.ov-personal .ov-cell.is-issue { outline-width: 2px; }
+
+/* Поповер занятой ячейки: гарантированно видим поверх трансформированной шкалы */
+#schedOccupiedPopover{ display:block !important; visibility:visible !important; position:fixed !important; z-index:30000 !important; opacity:1 !important; }
+
+/* Нагрузка/Кабинет: полосы по дням */
+.ov-personal-strip{display:block;margin-bottom:14px;}
+.ov-personal-strip:last-child{margin-bottom:0;}
+
+tr.plan-row-new td {
+  background: #f0fdf4;
+  border-left: 3px solid #16a34a;
+}
+.plan-row-new-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #166534;
+  background: #dcfce7;
+  vertical-align: middle;
+}
+/* В35 (диагностика): «Нагрузка»/«Кабинет» — таблица = ровно сумма колонок, НЕ на всю ширину окна.
+   Диагноз: .ov-personal .ov-table имел min-width:100% (style.css:1687,1745) — форсировал ширину окна
+   и при table-layout:fixed растягивал слот-колонки; поздние width:100% (1808,1841) добавляли путаницу.
+   Перебиваем каскад концом файла + !important. Проценты (width/min-width в %) для этих таблиц запрещены.
+   width:auto + min-width:0 => таблица ужимается до суммы колонок; справа остаётся пустой фон контейнера. */
+.ov-personal .ov-table { table-layout: fixed !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+/* В35: слот-колонки (th.ov-col-num / th.ov-seam-cell шапки и td.ov-cell тела) — узкие и РАВНЫЕ (~34px),
+   без min/max-width больше 34px. «7|1»/«8|2» при 34px переносятся на две строки (разрешено).
+   Колонки «Педагог»(ov-col-class/ov-person-name) и «Каб.»(ov-room-cell) НЕ трогаем — другие селекторы. */
+.ov-personal .ov-col-num, .ov-personal .ov-seam-cell, .ov-personal .ov-cell { width: 34px !important; min-width: 34px !important; max-width: 34px !important; padding: 3px 2px !important; font-size: 11.5px !important; text-align: center !important; white-space: normal !important; }
+/* У8: в личном виде «Кабинеты» ФИО сокращено до 3 букв фамилии — колонка «Педагог» узкая и стабильная (не разъезжается на полные ФИО). Нагрузку (ov-personal без -rooms) не трогаем. */
+.ov-personal-rooms .ov-col-class, .ov-personal-rooms .ov-person-name, .ov-personal-rooms th.ov-person-name-corner { width: 70px !important; min-width: 70px !important; max-width: 70px !important; }
+/* У10v2: окно автогенерации растягиваемое — размер/нейтральный фон задаёт .modal-card.sched-autogen-card (style.css:954). Здесь только нижние границы размера, не фиксируем маленький размер. */
+.sched-autogen-card{min-width:480px!important;min-height:420px!important}
+.sched-autogen-backdrop{padding:8px}
+.sched-autogen-body{padding:10px 12px;gap:8px}
+.sched-autogen-section{padding:10px 12px}
+.sched-autogen-foot{gap:8px;padding:8px 12px}
+.sched-mode-seg{display:inline-flex;align-items:center;gap:6px;margin:0 6px 0 2px}
+.sched-mode-btn{height:26px;padding:2px 10px;font-size:12px;border:1px solid #c9d2de;border-radius:6px;background:#fff;color:#1f2933;cursor:pointer;line-height:22px;vertical-align:middle}
+.sched-mode-btn.is-selected{background:#334155;color:#fff;border-color:#334155}
+.sched-autogen-modehint{margin:4px 0 6px;font-size:12px;color:#475569;line-height:1.45}
+.sched-autogen-progress .sched-solve-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#94a3b8}
+.sched-solve-dot.is-pulse{background:#334155}
+/* Н4-4: выбор сетки в оперативке компактно */
+.op-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 2px 6px;padding:6px 8px;border:1px solid #cfe0d5;border-radius:8px;background:#f6fbf7;max-width:560px;}
+.op-picker-lbl{font-size:12.5px;font-weight:700;color:#1b5e20;white-space:nowrap;}
+.op-grid-list{display:flex;gap:4px;flex-wrap:wrap;}
+.op-grid-pill{border:1px solid #cfe0d5;background:#fff;color:#374151;font-size:12px;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;}
+.op-grid-pill.is-active{border-color:#2e7d32;background:#e7f5ec;color:#1b5e20;font-weight:600;}
+.op-grid-select{padding:3px 8px;font-size:12px;border:1px solid #cfe0d5;border-radius:6px;background:#fff;max-width:220px;}
+.op-all-toggle{font-size:12px;color:#475569;}
+.op-all-toggle input{margin:0 3px 0 0;}
+.op-picker-note{font-size:12px;max-width:560px;}
+.op-rule-grid-tag{font-size:10.5px;color:#6b7280;}
+.op-kind-chip:empty{display:none;}
+
+/* Н4-5: шапка приложения переехала в сайдбар, зелёной полосы на всю ширину нет */
+.header, #appHeader { display: none !important; }
+.sidebar-header { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:7px 12px; background:#2e7d32; color:#fff; border-bottom:1px solid #1b5e20; min-height:42px; }
+.sidebar-school-name { flex:1 1 auto; font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.file-menu-wrap { position:relative; flex:0 0 auto; }
+#fileMenuDropdown { position:absolute; top:100%; left:0; z-index:950; min-width:200px; }
+.sidebar { padding-top:0; }
+`n/* Н4-6: тулбар адаптивен, смены живут под рядом ступеней */
+#schedToolbar { flex-wrap: wrap !important; overflow: visible !important; white-space: normal !important; max-width: 100% !important; gap: 6px; align-items: center; }
+#schedToolbar .btn, #schedToolbar .ov-group, #schedToolbar .subtab-btn { flex: 0 1 auto; min-width: 0; white-space: nowrap; }
+#schedToolbar .ov-solve { flex: 1 1 auto; min-width: 110px; }
+.page-header { overflow: visible !important; flex-wrap: wrap !important; }
+.sched-shift-row { display: flex; align-items: center; gap: 6px; flex: 0 0 100%; max-width: 100%; padding: 2px 2px 0 2px; margin: 2px 0 0; }
+.sched-shift-row .ov-group { margin: 0; }
+.sched-shift-row .subtab-btn { font-size: 0.78rem; padding: 3px 8px; white-space: nowrap; }
+
+/* Н4-8: тулбар целиком переносится, ничего за краем */
+#schedToolbar { flex-wrap: wrap !important; flex-direction: row !important; align-items: center !important; overflow: visible !important; overflow-x: visible !important; white-space: normal !important; max-width: 100% !important; gap: 4px 8px; }
+#schedToolbar .btn, #schedToolbar .ov-group, #schedToolbar .ov-sep, #schedToolbar .subtab-btn, #schedToolbar .sched-scale-bar { flex: 0 1 auto !important; min-width: 0 !important; white-space: nowrap !important; }
+#schedToolbar .sched-scale-bar { margin: 0 2px; gap: 2px; }
+#schedToolbar .ov-scale-label { display: none; } /* подпись «Масштаб» — в tooltip/title, блок вдвое компактнее */
+#schedToolbar .sched-scale-bar select { width: 56px !important; min-width: 46px !important; font-size: 0.8rem !important; padding: 2px 4px !important; }
+/* Н4-8: неактивный пункт с под-деревом — как остальные неактивные */
+.sidebar-item:not(.active).has-subtree > .sidebar-main-row, .sidebar-item:not(.active).has-subtree { font-weight: 400 !important; color: #374151 !important; background: transparent !important; border-left: 3px solid transparent !important; padding-left: 18px !important; }
+.sidebar-item:not(.active).has-subtree .sidebar-main-act { color: #6b7280 !important; }
+
+
+/* Н4-8 (точные селекторы, обе регистровки id): перенос всего тулбара, масштаб компактно, сайдбар ровный */
+#schedToolbar, #SchedToolbar { flex-wrap: wrap !important; flex-direction: row !important; align-items: center !important; overflow: visible !important; overflow-x: visible !important; overflow-y: visible !important; white-space: normal !important; max-width: 100% !important; width: 100% !important; gap: 4px 8px; }
+#schedToolbar .btn, #SchedToolbar .btn, #schedToolbar .ov-group, #SchedToolbar .ov-group, #schedToolbar .ov-sep, #SchedToolbar .ov-sep, #schedToolbar .subtab-btn, #SchedToolbar .subtab-btn { flex: 0 1 auto !important; min-width: 0 !important; white-space: nowrap !important; }
+#schedToolbar .ov-scale-bar, #SchedToolbar .ov-scale-bar { margin: 0 2px !important; gap: 2px !important; max-width: 150px !important; flex: 0 1 auto !important; }
+#schedToolbar .ov-scale-label, #SchedToolbar .ov-scale-label { display: none !important; }
+#schedToolbar .ov-scale-bar select, #SchedToolbar .ov-scale-bar select { width: 54px !important; min-width: 44px !important; font-size: 0.78rem !important; padding: 2px 4px !important; }
+.sidebar-item:not(.active).has-subtree > .sidebar-main-row, .sidebar-item:not(.active).has-subtree { font-weight: 400 !important; color: #374151 !important; background: transparent !important; border-left-color: transparent !important; padding-left: 18px !important; box-shadow: none !important; }
+.sidebar-item:not(.active).has-subtree .sidebar-main-act { color: #6b7280 !important; }
+
+
+/* Н4-9: Отмена/Вернуть/Автогенерация/Масштаб прижат к правому краю окна; автогенерация левее отмены */
+.sched-actions-right { margin-left: auto !important; display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 4px 8px !important; justify-content: flex-end !important; }
+#schedToolbar .sched-actions-right > * { flex: 0 1 auto !important; }
+/* Масштаб шире ~на 30%: 4 символа «100%» + стрелка меню вариантов точно влезают */
+.sched-actions-right .ov-scale-bar, #schedToolbar .ov-scale-bar { max-width: 170px !important; flex: 0 0 auto !important; margin: 0 2px !important; }
+.sched-actions-right .ov-scale-bar select, #schedToolbar .ov-scale-bar select { width: 72px !important; min-width: 68px !important; max-width: 96px !important; font-size: 0.8rem !important; padding: 2px 18px 2px 6px !important; }
+
+
+/* Н4-10: неактивный пункт «Расписание» с под-деревом — ровно как остальные неактивные, hover как у всех (акцент только у активного) */
+.sidebar .sidebar-item:not(.active) > .sidebar-main-row, .sidebar .sidebar-item:not(.active).has-subtree > .sidebar-main-row { font: 400 1rem/1.2 'Segoe UI', system-ui, -apple-system, sans-serif !important; color: #374151 !important; background: transparent !important; border-left: 3px solid transparent !important; padding: 12px 18px !important; margin: 0 !important; box-shadow: none !important; }
+.sidebar li:not(.active):hover > .sidebar-main-row, .sidebar .sidebar-item:not(.active):hover > .sidebar-main-row, .sidebar-main-row:hover { background: #f3f4f6 !important; color: #111827 !important; }
+.sidebar .sidebar-item.active > .sidebar-main-row { background: #e8f5e9 !important; color: #1b5e20 !important; border-left-color: #2e7d32 !important; font-weight: 600 !important; }
+.sidebar .sidebar-item.active > .sidebar-main-row:hover { background: #e0f0e3 !important; color: #1b5e20 !important; }
+
+/* Н4-14а: заголовок смены приклеен СВОЕЙ таблице (не болтается сбоку); таблицы смен РЯДОМ по горизонтали;
+   перенос 2-й таблицы вниз — только при реальной нехватке ширины окна; контейнер использует доступную ширину (не жмёт в игольное ушко). */
+.op-add-card { width: fit-content(100%) !important; max-width: 100% !important; }
+.op-day-grid { display: flex !important; flex-wrap: wrap !important; gap: 16px !important; align-items: flex-start !important; width: 100% !important; }
+.op-day-grid .op-shift-col { display: flex; flex-direction: column; flex: 0 0 auto; min-width: 0; }
+.op-day-grid .op-grid { flex: 0 0 auto; width: auto !important; }
+.op-grid-title { font-weight: 700; font-size: 12px; color: #334155; margin: 6px 0 2px; white-space: nowrap; }
+
+/* С-Ф2: единый стиль сайдбара — «Расписание» без особой зелёной панели.
+   Пункт «Расписание» = остальные пункты меню (та же типографика/паддинг/hover/активный акцент);
+   li.has-subtree не заливается (иначе весь блок с древом = зелёная подложка), паддинг обнулён,
+   чтобы строка-пункт шла вровень с остальными. Древо сеток — обычный отступ/список под пунктом,
+   прозрачный фон, та же типографика. Подсветка открытой сетки сохранена, но в стилистике
+   активного пункта меню (зелёный акцент как у .sidebar li.active), без отдельной панели. */
+.sidebar .sidebar-item.has-subtree {
+  background: transparent !important;
+  border-left: 3px solid transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+.sidebar .sidebar-main-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  padding: 12px 18px !important;
+  margin: 0 !important;
+  font: 400 1rem/1.2 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  color: #374151 !important;
+  background: transparent !important;
+  border-left: 3px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: background 0.15s, color 0.15s !important;
+}
+.sidebar .sidebar-main-row:hover { background: #f3f4f6 !important; color: #111827 !important; }
+.sidebar .sidebar-item.has-subtree.active > .sidebar-main-row {
+  background: #e8f5e9 !important;
+  color: #1b5e20 !important;
+  font-weight: 600 !important;
+  border-left-color: #2e7d32 !important;
+}
+.sidebar .sidebar-subtree-wrap,
+.sidebar .sidebar-subtree {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.sidebar .sidebar-subtree {
+  padding: 2px 2px 2px 8px !important;
+  margin: 0 4px 2px 10px !important;
+  border-left: 2px solid transparent !important;
+}
+.sidebar .grid-tree-row,
+.sidebar .grid-tree-add {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 3px 8px 3px 12px !important;
+  margin: 0 2px !important;
+  cursor: pointer !important;
+  font: 400 1rem/1.2 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  color: #374151 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.sidebar .grid-tree-row:hover,
+.sidebar .grid-tree-add:hover { background: #f3f4f6 !important; color: #111827 !important; }
+.sidebar .grid-tree-row.is-active {
+  background: #e8f5e9 !important;
+  color: #1b5e20 !important;
+  font-weight: 600 !important;
+  border-left: 3px solid #2e7d32 !important;
+  margin-left: 1px !important;
+  padding-left: 9px !important;
+}
+

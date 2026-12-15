@@ -1,0 +1,24 @@
+# Python bytecode / caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Диагностика запуска CP-SAT (пишется приложением рядом с проектом)
+cp_sat_debug.log
+
+# Local scratch scripts (old dev throwaways, kept in git history only)
+__trash__/
+
+# Сборка PyInstaller (рабочая сборка живёт в dist/, это только scratch)
+build/
+# Временные файлы проверок
+tmp_*
+smoke_temp.school
+# Резервные / временные копии
+*.bak
+*.temp
+# Штатные логи приложения — пишутся в logs/ рядом с проектом/exe (logs/ и *.log)
+logs/
+*.log
+# Служебная папка данных приложения (бэкапы школ / tmp печати)
+.raspisanie/
