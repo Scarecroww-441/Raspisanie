@@ -284,8 +284,10 @@ def _build_passport(conn: sqlite3.Connection, school_path: str) -> Dict[str, Any
         })
 
     rooms = [
-        {"id": int(r[0]), "name": r[1] or ""}
-        for r in conn.execute("SELECT id, name FROM rooms ORDER BY name COLLATE NOCASE ASC, id ASC").fetchall()
+        {"id": int(r[0]), "name": r[1] or "", "capacity": int(r[2]) if r[2] is not None else 1,
+         "specialization": (r[3] or "") if len(r) > 3 else "",
+         "physical_group": (r[4] or "") if len(r) > 4 else ""}
+        for r in conn.execute("SELECT id, name, capacity, specialization, physical_group FROM rooms ORDER BY name COLLATE NOCASE ASC, id ASC").fetchall()
     ]
 
     teachers = [

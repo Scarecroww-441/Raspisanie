@@ -123,8 +123,21 @@ def _rough_cause_for_load(snapshot: Dict[str, Any], load_id: int,
                     if a.get("placeable"):
                         return (f"Ближайший почти-легальный слот {ex} свободен — час легально встаёт, "
                                 f"но решатель его не поставил. Проверьте цель/лимит, нажмите «Стоп» (применить лучшее) или запустите снова.")
-                    # А-Ф1: у часа нет НИ ОДНОГО легального слота по жёстким ограничениям —
-                    # ОДНОЙ строкой обобщение, без простыни перечислений «слот 1.1: … слот 1.2: …».
+                    # А-Ф1: у часа нет НИ ОДНОГО легального слота по жёстким ограничениям.
+                    # Ч-2 (честная причина): если аудит собрал конкретные блокирующие правила
+                    # (в т.ч. «вместимость кабинета/зала»), выносим их в отчёт корзины как есть,
+                    # без обобщения «не было подходящих слотов».
+                    ars = a.get("reasons") or []
+                    specific = []
+                    seen = set()
+                    for r in ars:
+                        r = str(r)
+                        k = r.strip().lower()
+                        if k and k not in seen:
+                            seen.add(k)
+                            specific.append(r)
+                    if specific:
+                        return "; ".join(specific[:6])
                     return "не было подходящих слотов (все заняты или запрещены правилами)"
                 except Exception:
                     continue
@@ -285,6 +298,19 @@ def _audit_placeable(snapshot: Dict[str, Any], placements: List[Dict[str, int]])
                 teacher_off.add((tid, int(t["day"]), int(t["slot"])))
         except Exception:
             pass
+    school_closed = set()
+    for ru in (snapshot.get("operational_school_unavailability") or []):
+        try:
+            d = int(ru.get("day") or 0)
+            slots = ru.get("slots")
+            if slots is None:
+                slots = [ru.get("slot")] if ru.get("slot") is not None else []
+            for sl in slots:
+                if sl is None:
+                    continue
+                school_closed.add((d, int(sl)))
+        except Exception:
+            pass
     teacher_rooms_by_teacher: Dict[int, set] = {}
     for tr in (snapshot.get("teacher_rooms") or []):
         tid = _norm_int(tr.get("teacher_id")); rid = _norm_int(tr.get("room_id"))
@@ -403,6 +429,9 @@ def _audit_placeable(snapshot: Dict[str, Any], placements: List[Dict[str, int]])
                 continue
             for s in slots:
                 rs = f"{d}.{s}"
+                if (d, s) in school_closed:
+                    reasons.append(f"слот {rs} закрыт недоступностью школы")
+                    continue
                 if (cid, d, s) in class_unavail:
                     reasons.append(f"слот {rs} закрыт недоступностью класса")
                     continue
@@ -445,14 +474,14 @@ def _audit_placeable(snapshot: Dict[str, Any], placements: List[Dict[str, int]])
                     elif t_rooms:
                         # А16 мягкий режим (дефолт): домен = все кабинеты школы; урок жонглирует в
                         # любой свободный кабинет. Слот непланируем по кабинету, только если ВСЕ кабинеты
-                        # школы заполнены до вместимости (Р-2/Р-4: «кабинет занят под N классов»).
+                        # школы заполнены до вместимости (Р-2/Р-4: «вместимость кабинета — N классов за урок»).
                         saturated = [rid for rid in room_ids if not _room_has_space(rid)]
                         if len(saturated) == len(room_ids) and room_ids:
                             if len(saturated) == 1:
                                 rid0 = saturated[0]
-                                reasons.append(f"слот {rs}: кабинет «{room_name.get(rid0, 'каб. ' + str(rid0))}» занят под {room_capacity.get(rid0, 1)} класса за урок")
+                                reasons.append(f"слот {rs}: вместимость кабинета «{room_name.get(rid0, 'каб. ' + str(rid0))}» — {room_capacity.get(rid0, 1)} класса за урок, слот заполнен")
                             else:
-                                reasons.append(f"слот {rs}: все кабинеты заняты под вместимость ({', '.join(str(room_capacity.get(rid, 1)) for rid in room_ids)} кл./урок)")
+                                reasons.append(f"слот {rs}: вместимость кабинетов исчерпана ({', '.join(str(room_capacity.get(rid, 1)) for rid in room_ids)} кл./урок)")
                             continue
                     else:
                         # педагог без закрепления — автокабинет, жёсткого ограничения по кабинету нет
@@ -1382,11 +1411,18 @@ def build_model(snapshot: Dict[str, Any], with_rooms: bool = True, room_scope: s
     for (lid, d, s, rid), v in y.items():
         room_slot_y.setdefault((rid, d, s), []).append(v)
     for (rid, d, s), vlist in room_slot_y.items():
-        if (rid, d, s) in fixed_room_occupied or (rid, d, s) in room_unavail_set:
-            # О4: кабинет на ремонте/закрыт — не получает ни одного урока от решателя
+        if (rid, d, s) in room_unavail_set:
+            # О4: кабинет на ремонте/закрыт в слот — не получает ни одного урока от решателя
             model.add(sum(vlist) == 0)
         else:
-            model.add(sum(vlist) <= 1)  # не больше одного урока в кабинет в слот
+            # Р-2 (вместимость кабинета — жёсткая верхняя граница): суммарное число уроков
+            # (классов) в кабинете в слот, включая уже поставленные вручную уроки, не больше
+            # capacity кабинета (>=1). Снимает старый жёсткий «<=1», из-за которого
+            # вместимость >1 никогда не работала — пачка классов в один слот зала была
+            # невозможна даже при capacity>1.
+            cap = int(room_capacity.get(rid, 1) or 1)
+            already = int(fixed_room_slot_count.get((rid, d, s), 0))
+            model.add(sum(vlist) <= max(0, cap - already))
         n_cons += 1
 
     # --- А4 мягко: штраф за незакреплённый кабинет, если у педагога есть закрепление ---
